@@ -187,8 +187,8 @@
     .overview {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
-      gap: 8px;
-      margin-top: 14px;
+      gap: 7px;
+      margin-top: 12px;
     }
 
     .card {
@@ -198,8 +198,8 @@
       align-items: baseline;
       gap: 2px 8px;
       width: 100%;
-      min-height: 46px;
-      padding: 7px 10px 8px;
+      min-height: 44px;
+      padding: 6px 10px 7px;
       text-align: left;
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -257,6 +257,39 @@
       color: var(--muted);
       text-align: center;
     }
+
+    /* ---- 舊約／新約分組標題 ---- */
+    .group-label {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-top: 2px;
+      user-select: none;
+    }
+
+    .group-label::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 4px;
+      height: 13px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    #flatView .group-label { margin: 16px 0 4px; }
+    #flatView .group-label:first-child { margin-top: 2px; }
 
     /* ---- 展開全部：整頁攤平，66 卷的章節格子一起列出（整頁一起捲動） ---- */
     .flat-book {
@@ -410,7 +443,7 @@
   <main class="container">
     <section id="overview" class="overview" aria-label="66 卷總覽"></section>
     <div id="flatView" hidden></div>
-    <div class="foot">v2.1 · 一頁式整頁捲動 · 資料只存在這台裝置的瀏覽器，不會上傳 · <a href="/">← 回 cmtc.tw</a></div>
+    <div class="foot">v2.2 · 一頁式整頁捲動 · 資料只存在這台裝置的瀏覽器，不會上傳 · <a href="/">← 回 cmtc.tw</a></div>
   </main>
 
   <div class="modal" id="modal" hidden>
@@ -584,13 +617,18 @@ function updateBookMeta(name) {
   if (flat) flat.textContent = `已讀 ${read} / ${chapters} 章`;
 }
 
-function visibleBooks() {
+function visibleGroups() {
   const search = parseSearch(state.query);
-  return bibleData.filter(([name, chapters]) => {
+  const isVisible = ([name, chapters]) => {
     if (state.hideFinished && readCountOf(name) === chapters) return false;
     if (search.book && !normalize(name).includes(normalize(search.book))) return false;
     return true;
-  });
+  };
+  const ntStart = bibleData.findIndex(([n]) => n === "馬太福音");
+  return [
+    { label: "舊約", books: bibleData.slice(0, ntStart).filter(isVisible) },
+    { label: "新約", books: bibleData.slice(ntStart).filter(isVisible) },
+  ];
 }
 
 function renderOverview() {
@@ -608,34 +646,42 @@ function renderCompact() {
   cardEls.clear();
   let visible = 0;
 
-  for (const [name, chapters] of visibleBooks()) {
-    const read = readCountOf(name);
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "card" + (read === chapters ? " is-done" : "");
-    card.dataset.book = name;
-    card.setAttribute("aria-haspopup", "dialog");
-    card.setAttribute("aria-label", `${name}，已讀 ${read} 章，共 ${chapters} 章，點開勾選章節`);
+  for (const group of visibleGroups()) {
+    if (!group.books.length) continue;
+    const label = document.createElement("div");
+    label.className = "group-label";
+    label.textContent = `${group.label}（${group.books.length} 卷）`;
+    els.overview.appendChild(label);
 
-    const nameEl = document.createElement("span");
-    nameEl.className = "name";
-    nameEl.textContent = name;
+    for (const [name, chapters] of group.books) {
+      const read = readCountOf(name);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card" + (read === chapters ? " is-done" : "");
+      card.dataset.book = name;
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", `${name}，已讀 ${read} 章，共 ${chapters} 章，點開勾選章節`);
 
-    const meta = document.createElement("span");
-    meta.className = "meta";
-    meta.textContent = `${read}/${chapters}`;
+      const nameEl = document.createElement("span");
+      nameEl.className = "name";
+      nameEl.textContent = name;
 
-    const bar = document.createElement("span");
-    bar.className = "bar";
-    const fill = document.createElement("i");
-    fill.style.width = `${(read / chapters) * 100}%`;
-    bar.append(fill);
+      const meta = document.createElement("span");
+      meta.className = "meta";
+      meta.textContent = `${read}/${chapters}`;
 
-    card.append(nameEl, meta, bar);
-    card.addEventListener("click", () => openModal(name));
-    els.overview.appendChild(card);
-    cardEls.set(name, card);
-    visible++;
+      const bar = document.createElement("span");
+      bar.className = "bar";
+      const fill = document.createElement("i");
+      fill.style.width = `${(read / chapters) * 100}%`;
+      bar.append(fill);
+
+      card.append(nameEl, meta, bar);
+      card.addEventListener("click", () => openModal(name));
+      els.overview.appendChild(card);
+      cardEls.set(name, card);
+      visible++;
+    }
   }
 
   if (!visible) {
@@ -659,10 +705,17 @@ function renderFlat() {
   const search = parseSearch(state.query);
   let visible = 0;
 
-  for (const [name, chapters] of visibleBooks()) {
-    const section = document.createElement("section");
-    section.className = "flat-book";
-    section.dataset.book = name;
+  for (const group of visibleGroups()) {
+    if (!group.books.length) continue;
+    const groupLabel = document.createElement("div");
+    groupLabel.className = "group-label";
+    groupLabel.textContent = `${group.label}（${group.books.length} 卷）`;
+    els.flatView.appendChild(groupLabel);
+
+    for (const [name, chapters] of group.books) {
+      const section = document.createElement("section");
+      section.className = "flat-book";
+      section.dataset.book = name;
 
     const head = document.createElement("div");
     head.className = "flat-head";
@@ -715,6 +768,7 @@ function renderFlat() {
     els.flatView.appendChild(section);
     flatMetaEls.set(name, meta);
     visible++;
+    }
   }
 
   if (!visible) {
