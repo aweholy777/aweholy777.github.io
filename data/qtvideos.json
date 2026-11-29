@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1806,
+   "video_count": 1807,
    "passage_count": 1861,
    "books": [
     {
@@ -11071,6 +11071,12 @@
        "passage": "彌迦書 1：1~1：7",
        "date": "2017-04-20",
        "yt": "F0sAK0akRmU"
+      },
+      {
+       "slug": "2017-04-21",
+       "passage": "彌迦書 1：8~16",
+       "date": "2017-04-21",
+       "yt": "m3CsrSs3bhk"
       }
      ]
     },
