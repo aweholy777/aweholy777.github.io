@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1799,
+   "video_count": 1800,
    "passage_count": 1861,
    "books": [
     {
@@ -11015,6 +11015,12 @@
        "passage": "俄巴底亞書 1：1~14",
        "date": "2024-06-17",
        "yt": "s39KtorTZV4"
+      },
+      {
+       "slug": "2024-06-18",
+       "passage": "俄巴底亞書 1：15~21",
+       "date": "2024-06-18",
+       "yt": "m9UWApzp45Y"
       }
      ]
     },
