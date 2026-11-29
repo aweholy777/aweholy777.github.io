@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1801,
+   "video_count": 1802,
    "passage_count": 1861,
    "books": [
     {
@@ -11034,6 +11034,12 @@
        "passage": "約拿書 1：1~10",
        "date": "2017-12-01",
        "yt": "LbxU2WexHSE"
+      },
+      {
+       "slug": "2017-12-02",
+       "passage": "約拿書 1：11~17",
+       "date": "2017-12-02",
+       "yt": "JQQkxDD8lA0"
       }
      ]
     },
