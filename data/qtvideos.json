@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1795,
+   "video_count": 1796,
    "passage_count": 1861,
    "books": [
     {
@@ -10984,6 +10984,12 @@
        "passage": "阿摩司書 7：10 ~ 17",
        "date": "2017-11-10",
        "yt": "1kyG0NPKqac"
+      },
+      {
+       "slug": "2017-11-11",
+       "passage": "阿摩司書 8：1 ~ 10",
+       "date": "2017-11-11",
+       "yt": "LWWgZIq2i9Y"
       }
      ]
     },
