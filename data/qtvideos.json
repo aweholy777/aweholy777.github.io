@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1824,
+   "video_count": 1825,
    "passage_count": 1861,
    "books": [
     {
@@ -11193,6 +11193,12 @@
        "passage": "哈巴谷書 2：1~8",
        "date": "2021-11-28",
        "yt": "nRZLssK0QIY"
+      },
+      {
+       "slug": "2021-11-29",
+       "passage": "哈巴谷書 2：9~20",
+       "date": "2021-11-29",
+       "yt": "95wXQJRUM00"
       }
      ]
     },
