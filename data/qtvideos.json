@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1828,
+   "video_count": 1829,
    "passage_count": 1861,
    "books": [
     {
@@ -11224,6 +11224,12 @@
        "passage": "西番亞書 1：14~2：3",
        "date": "2023-11-27",
        "yt": "XpDVz3_8v7I"
+      },
+      {
+       "slug": "2023-11-28",
+       "passage": "西番亞書 2：4~15",
+       "date": "2023-11-28",
+       "yt": "mjsqFzhFkoU"
       }
      ]
     },
