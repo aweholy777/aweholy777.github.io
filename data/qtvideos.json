@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1812,
+   "video_count": 1813,
    "passage_count": 1861,
    "books": [
     {
@@ -11107,6 +11107,12 @@
        "passage": "彌迦書 5：1~15",
        "date": "2017-04-26",
        "yt": "Os-_52KpZqM"
+      },
+      {
+       "slug": "2017-04-27",
+       "passage": "彌迦書 6：1~8",
+       "date": "2017-04-27",
+       "yt": "_zu9aFGzg6o"
       }
      ]
     },
