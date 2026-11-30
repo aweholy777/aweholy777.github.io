@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1826,
+   "video_count": 1827,
    "passage_count": 1861,
    "books": [
     {
@@ -11212,7 +11212,14 @@
      "name": "西番雅書",
      "total": 5,
      "passages": 5,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2023-11-26",
+       "passage": "西番亞書 1：1~13",
+       "date": "2023-11-26",
+       "yt": "NbugBxGgZWE"
+      }
+     ]
     },
     {
      "name": "哈該書",
