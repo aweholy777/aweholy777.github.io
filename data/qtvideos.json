@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1822,
+   "video_count": 1823,
    "passage_count": 1861,
    "books": [
     {
@@ -11181,7 +11181,14 @@
      "name": "哈巴谷書",
      "total": 4,
      "passages": 4,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2021-11-27",
+       "passage": "哈巴谷書 1：1~17",
+       "date": "2021-11-27",
+       "yt": "yn5WJ5iHFkw"
+      }
+     ]
     },
     {
      "name": "西番雅書",
