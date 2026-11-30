@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1817,
+   "video_count": 1818,
    "passage_count": 1861,
    "books": [
     {
@@ -11144,6 +11144,12 @@
        "passage": "那鴻書 1：1 ~ 5",
        "date": "2017-11-16",
        "yt": "eckAqabbiVQ"
+      },
+      {
+       "slug": "2017-11-17",
+       "passage": "那鴻書 1：6 ~ 15",
+       "date": "2017-11-17",
+       "yt": "SWAWiVm5yuQ"
       }
      ]
     },
