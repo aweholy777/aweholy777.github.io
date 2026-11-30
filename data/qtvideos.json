@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1832,
+   "video_count": 1833,
    "passage_count": 1861,
    "books": [
     {
@@ -11255,6 +11255,12 @@
        "passage": "哈該書 1：1 ~15",
        "date": "2020-03-19",
        "yt": "bmGLlykjqDc"
+      },
+      {
+       "slug": "2020-03-20",
+       "passage": "哈該書 2：1 ~9",
+       "date": "2020-03-20",
+       "yt": "3CM2LBAAI9c"
       }
      ]
     },
