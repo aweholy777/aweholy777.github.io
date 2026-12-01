@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1853,
+   "video_count": 1854,
    "passage_count": 1861,
    "books": [
     {
@@ -11395,7 +11395,14 @@
      "name": "瑪拉基書",
      "total": 8,
      "passages": 8,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2022-04-23",
+       "passage": "瑪拉基書 1：1~5",
+       "date": "2022-04-23",
+       "yt": "gJJ3A1o5bxk"
+      }
+     ]
     }
    ]
   },
