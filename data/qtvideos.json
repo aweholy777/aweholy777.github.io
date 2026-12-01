@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1843,
+   "video_count": 1844,
    "passage_count": 1861,
    "books": [
     {
@@ -11328,6 +11328,12 @@
        "passage": "撒迦利亞書 8：1~17",
        "date": "2025-10-21",
        "yt": "Is0qqRpqJjE"
+      },
+      {
+       "slug": "2025-10-22",
+       "passage": "撒迦利亞書 8：18~23",
+       "date": "2025-10-22",
+       "yt": "6pQE5o_rf_c"
       }
      ]
     },
