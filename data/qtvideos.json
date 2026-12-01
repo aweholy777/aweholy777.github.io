@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1834,
+   "video_count": 1835,
    "passage_count": 1861,
    "books": [
     {
@@ -11274,7 +11274,14 @@
      "name": "撒迦利亞書",
      "total": 19,
      "passages": 19,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2025-10-13",
+       "passage": "撒迦利亞書 1：1~6",
+       "date": "2025-10-13",
+       "yt": "PcMi1sXmpzU"
+      }
+     ]
     },
     {
      "name": "瑪拉基書",
