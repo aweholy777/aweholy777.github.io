@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1847,
+   "video_count": 1848,
    "passage_count": 1861,
    "books": [
     {
@@ -11352,6 +11352,12 @@
        "passage": "撒迦利亞書 10：1~12",
        "date": "2025-10-25",
        "yt": "PNfIejztpIU"
+      },
+      {
+       "slug": "2025-10-26",
+       "passage": "撒迦利亞書 11：1~17",
+       "date": "2025-10-26",
+       "yt": "L_32yvY6QKQ"
       }
      ]
     },
