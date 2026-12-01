@@ -4,7 +4,7 @@
    "id": "otqt",
    "name": "舊約",
    "book_count": 39,
-   "video_count": 1836,
+   "video_count": 1837,
    "passage_count": 1861,
    "books": [
     {
@@ -11286,6 +11286,12 @@
        "passage": "撒迦利亞書 1：7~21",
        "date": "2025-10-14",
        "yt": "1sr_UjObbNY"
+      },
+      {
+       "slug": "2025-10-15",
+       "passage": "撒迦利亞書 2：1~13",
+       "date": "2025-10-15",
+       "yt": "AOLWGmaSncI"
       }
      ]
     },
