@@ -1,7 +1,7 @@
 # AGENTS.md — 接手這個專案的唯一權威文件
 
 > **寫給任何 AI 代理（Claude Code／Codex／Gemini CLI／Antigravity／opencode／pi／Cursor／ZCode）看的。**
-> 最後更新：2026-11-27（第二次全專案體檢後完整改寫：加入完整目錄樹、本機才有的檔案、所有排程總表、影片管線、帳號與服務、新機清單）。
+> 最後更新：2026-12-02（影片全部傳完、GitHub 歷史金鑰已清除並強制推送、客服工單已開；狀態同步見 §3、§11、§14。先前 2026-11-27 完整改寫：完整目錄樹、本機才有的檔案、所有排程總表、影片管線、帳號與服務、新機清單）。
 > **本檔是唯一權威文件。** 舊的交接文件（`HANDOFF.md`、`AI_HANDOVER.md`、`新機接手說明.md`、`遷移到Cloudflare指南.md`）已於 2026-11-27 刪除，只存在於 git 歷史；裡面寫的「GitHub Pages 部署」「Vercel 代理」「3060 軍師／5090 執行雙機」「Windows 上傳器」全部**作廢**，不可再依其操作。
 > 若在 Windows 主機上從 `D:\AI成品` 總目錄出發，請一併遵守 `D:\AI成品\AGENTS.md`（本資料夾內另有 gitignored 的本機 `進度.md`、`經驗.md`、`CLAUDE.local.md` 可讀寫）。
 
@@ -172,7 +172,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | `tasks/daily-qt/build_archive_index.py` | 重建 `archive-index.json`（含書卷別名正規化） | 新增 QT 文章後必跑一次 |
 | `tasks/daily-qt/daily_qt_local.py`、`check_daily_qt.py` | 本機 Hermes cron 執行的兩支腳本（00:05 產生並 push／07:30 檢查線上），repo 內這兩份是版本控管的正本 | 可；改完要同步到 `%LOCALAPPDATA%\Hermes\scripts\`（cron 實際執行的是那裡的副本） |
 | `tasks/daily-qt/sort-daily-qt-indexes.js` | 重建 `otqt/ntqt/_index.md` 的書卷排序：`node tasks/daily-qt/sort-daily-qt-indexes.js` | 不可放回 `content/`（會被 Hugo 發布成公開檔） |
-| `tasks/purge-history/` | 清除 git 歷史裡外洩金鑰的工具 `rewrite_history.py` 與計畫書 `plan.md` | 預設只演練；加 `--push` 會改寫歷史並強制推送，只能在 Mac 影片全數上傳後執行 |
+| `tasks/purge-history/` | 清除 git 歷史裡外洩金鑰的工具 `rewrite_history.py` 與計畫書 `plan.md` | **已於 2026-12-02 執行完畢（`--push`），不要再重跑**；保留作為紀錄與未來同類事件的參考 |
 | `tasks/mac-handover/upload_mac.sh` | Mac 每小時執行的上傳腳本 | 改時務必保留開頭的「收工保險」；macOS `/bin/bash` 3.2，變數一律寫 `${VAR}` |
 | `data/qtvideos.json` | QT 影音庫資料（Mac 上傳後自動更新） | Mac 會更新，衝突時 pull |
 | `video-pipeline/yt_uploaded.csv` | YouTube 上傳唯一權威紀錄 | 勿隨手編輯 |
@@ -189,7 +189,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | `resources/`、`.hugo_build.lock` | — | Hugo 快取與建置鎖 | 自動 |
 | `video-output/` | **81 GB** | 影片成品：`head/` 1,549 支、`head/old/` 1,159 支（已上傳的 YouTube 上都有） | 不需要重建；全部上傳結束後要不要刪由本人決定 |
 | `video-pipeline/client_secret.json`、`yt_token.json` | — | YouTube OAuth 憑證（Mac 也有一份） | 用隨身碟／AirDrop 從舊機複製，**絕不經過對話或雲端** |
-| ~~`video-pipeline/_new_settings.json`、`_claude2_settings.json`~~ | — | 舊的 Claude Code 設定快照，含金鑰；**本機檔已於 2026-11-27 刪除** | 它們仍存在 GitHub 歷史裡（`53892e85` 起），由 §11 #7 的排程清除；在那之前一樣不可讀、不可 commit |
+| ~~`video-pipeline/_new_settings.json`、`_claude2_settings.json`~~ | — | 舊的 Claude Code 設定快照，含金鑰；**本機檔已於 2026-11-27 刪除，GitHub 歷史已於 2026-12-02 清除**（見 §3、`tasks/purge-history/plan.md`） | 已完全移除，無後續動作；備份 bundle 在 `video-output/history-backup-20261202.bundle`（確認無誤後可刪） |
 | `video-pipeline/` 其餘 log、截圖、`.gen_*` | — | 影片生成時代的執行紀錄 | 不需要 |
 | `tasks/daily-qt/last-run.json` | — | 當日QT 產生器最近一次執行紀錄 | 自動 |
 | `.claude/` | 21 KB | Claude Code 本機權限設定 `settings.local.json` | 自動；**不手改** |
@@ -229,9 +229,9 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | **Mac mini** | `192.168.68.60`，`/Users/haoguozi/qtproject` | **只負責** YouTube 滴傳：launchd `com.cmtc.qtupload`，每小時 :05 上傳 1 支（24h 上限 24） |
 | **Cloudflare Pages** | 專案 `cmtc` | 建置與上線、執行 `functions/api/*.js` |
 
-- **YouTube 上傳進度**：截至 2026-11-27 新約 `848/848` 已全數完成，舊約已上傳約 `1,760/1,861`（剩約 100 支，約 4 天後全數傳完）。
+- **YouTube 上傳進度**：**已全部完成（2026-12-02）**：舊約 `1,861/1,861`、新約 `848/848`，合計 2,709 支；最後一班 2026-12-02 12:06，其後腳本自動退休。
 - **Mac 的上傳腳本已內建「收工保險」（`4b9a7041`）**：`tasks/mac-handover/upload_mac.sh` 開頭會檢查本機 `data/qtvideos.json`，新舊約全數上傳（且日期 ≥ 2026-12-01）後直接 `exit 0`，不再 pull／push。**改這支腳本時務必保留這段**，否則歷史改寫後 Mac 會用舊歷史做 rebase、把舊紀錄接回去。傳完後 Mac 的 `com.cmtc.qtupload` 可停用。
-- **影片傳完後會自動清除 GitHub 歷史裡的金鑰**：ZCode 排程「Mac 的影片傳完後（約 4 天）清除 GitHub 舊紀錄裡的金鑰」於每月 1～10 號 14:30 檢查，條件成立就執行 `python tasks/purge-history/rewrite_history.py --push`（改寫歷史＋強制推送；規格見 `tasks/purge-history/plan.md`）。**做完後 2026-05-17 之後所有 commit 的 SHA 都會改變**，舊文件引用的 SHA 會失效。手動做法：先跑不帶 `--push` 的演練。
+- **GitHub 歷史金鑰清除已完成（2026-12-02）**：依使用者指示提早執行 `rewrite_history.py --push`（原本的 ZCode 排程已刪除）。改寫前 tip `94b9b10df8` → 改寫後 `df855bcfe5`；驗證通過（HEAD tree 不變、掃描 34,327 個文字版本金鑰 0 筆、Cloudflare Pages `success`）。**2026-05-17 之後所有 commit 的 SHA 都已改變**，舊文件引用的 SHA 會失效。備份 bundle 在 `video-output/history-backup-20261202.bundle`。後續：GitHub Support 工單 **#5089076**（2026-12-02 開立，含 PR 數 0、first-changed-commits `b6c3de14…`／`f14186a8…`）請 GitHub 清快取與 GC，回覆會寄到 `aweholy@gmail.com`；Mac 端待本人在 Mac 執行 `cd ~/qtproject && git fetch origin && git reset --hard origin/main` 與 `launchctl bootout gui/$(id -u)/com.cmtc.qtupload`。**不要再重跑 `rewrite_history.py`。**
 - **不可在 Mac mini 生成影片**（ComfyUI＋CUDA 只在 Windows 的 5090 節點；且影片已全部生成完畢）。
 - **只有 Mac 可以上傳**。Windows 上傳器 `QT-Upload-5090` 已於 2026-09-25 停用、腳本已於 2026-11-27 刪除；兩台同時上傳會重複。
 - 從 Windows **連不到 Mac**（2026-11-27 實測：`.60` 無回應、`.59` 連線被拒）。要動 Mac 上的東西，請本人在 Mac 操作，或請他開啟「遠端登入」。
@@ -245,7 +245,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 2. **push 前先 `gh auth switch --user aweholy777`**（避開另一個帳號 `galilee7989`）。
 3. **禁用 `git add -A`**，只 `git add` 這次明確改動的檔案（避免誤收 Mac 更新或私密本機檔）。
 4. **改完網站必跑 `.\hugo.exe --minify --buildFuture`**（0 錯誤才算通過）。
-5. **憑證紅線**：`video-pipeline/client_secret.json`、`video-pipeline/yt_token.json`、`_new_settings.json`、`_claude2_settings.json` 及任何 token/key/password —— **不讀、不印、不 commit、不傳給外部服務**；交接文件、筆記、對話一律不貼 key。金鑰一旦進過 repo 就視為外洩：**到平台撤銷重發**＋**從歷史移除**兩件都要做，只「取消追蹤」沒有用（2026-06 的兩個 settings 檔就是這樣留在公開歷史裡）。這兩個 settings 檔的本機副本已於 2026-11-27 刪除，歷史裡的舊版本由 §11 #7 的排程清除。
+5. **憑證紅線**：`video-pipeline/client_secret.json`、`video-pipeline/yt_token.json`、`_new_settings.json`、`_claude2_settings.json` 及任何 token/key/password —— **不讀、不印、不 commit、不傳給外部服務**；交接文件、筆記、對話一律不貼 key。金鑰一旦進過 repo 就視為外洩：**到平台撤銷重發**＋**從歷史移除**兩件都要做，只「取消追蹤」沒有用（2026-06 的兩個 settings 檔就是這樣留在公開歷史裡）。這兩個 settings 檔的本機副本已於 2026-11-27 刪除，GitHub 歷史裡的舊版本已於 2026-12-02 清除（強制推送，見 §3）。
 6. **不刪檔案**，除非使用者明確確認。
 7. **不手改 `public/`、`.venv/`、`video-output/`、`.claude/`**。
 8. **回覆使用者一律使用繁體中文**（台灣用語，指令／工具名保留英文）。
@@ -344,7 +344,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 | 搜尋結果日期全是 2025-04-12、輸入日期搜不到 | `search-shard.json` 的 `date` 被改回 `.Date` → 改回以檔名為準 |
 | 打 `www.cmtc.tw` 出現 522／523 錯誤頁 | `www` 的 DNS 記錄被改回 `CNAME → cmtc.tw`，或 `www.cmtc.tw` 從 Pages 自訂網域被移除 → 到 Pages 專案 `cmtc` → 自訂網域確認 `www.cmtc.tw` 為「使用中」；DNS 的 `www` 應為 `CNAME → cmtc.pages.dev`（2026-11-27 修好；www 是直接服務網站內容，不會自動轉向 `cmtc.tw`，canonical 已指向 `cmtc.tw`） |
 | `@cmtc.tw` 收不到信 | `mail.cmtc.tw` 的 Proxy 狀態必須是「僅 DNS」（信件埠 25／993 不經過 Proxy）；被改成「通過 Proxy 處理」就會退信（2026-11-27 修好） |
-| 歷史裡還抓得到金鑰／舊 commit | 跑 `python tasks/purge-history/rewrite_history.py`（預設只演練），確認無誤再加 `--push`。前提是 Mac 影片已全數上傳，否則會回「[尚不執行]」 |
+| 歷史裡還抓得到金鑰／舊 commit | **已於 2026-12-02 完成**（`df855bcfe5`，掃描 0 筆；備份 bundle 在 `video-output/`）。強制推送後 GitHub 伺服器端可能仍快取舊 commit 一段時間 → 工單 #5089076 已請 Support 清除。之後若同類問題再發生，才考慮重跑 `tasks/purge-history/rewrite_history.py`（先演練再 `--push`） |
 | Mac 的影片不再上傳了 | 先看是不是已經全部傳完（`data/qtvideos.json` 新舊約 `video_count == passage_count`）——那是腳本正常「退休」；沒傳完卻停了才需要查 Mac 上的 `~/upload_mac.log` |
 | git 指令列出中文檔名變成 `\345\242…` | 加 `-c core.quotepath=false`（例 `git -c core.quotepath=false status --short`）；拿輸出跟路徑比對時務必加，否則會誤判 |
 | `qt-push` 之類的快捷指令不能用 | 已於 2026-11-27 移除（指向已刪除的舊資料夾，且舊版用 `git add -A`）。請改用 `更新網站SOP.md` 的方式 |
@@ -366,10 +366,10 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 | 1 | 當日QT 本機更新 | Hermes cron `7713df5c5e26`（`%LOCALAPPDATA%\Hermes\cron\jobs.json`）→ `scripts\daily_qt_local.py` | 每天 **00:05** | pull → 產生當日QT → commit → push；成功靜默、失敗才通知 | 啟用中。在 Hermes 停用該 cron |
 | 2 | 當日QT 備援 | GitHub Actions `.github/workflows/daily-qt.yml` | 00:05 與 04:30 觸發（常延遲 3.5～6.5 小時） | 同上；內容沒變就跳過 commit | 啟用中。停用該 workflow |
 | 3 | 當日QT 檢查 | Hermes cron `72e54234771a` → `scripts\check_daily_qt.py` | 每天 **07:30** | 檢查線上 `/today-qt/` 是否為今天；異常才通知 | 啟用中 |
-| 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | 啟用中；影片傳完後腳本自動退休。停用：`launchctl bootout gui/$(id -u)/com.cmtc.qtupload` |
+| 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | **影片已全部傳完（2026-12-02），腳本自動退休中**；待本人在 Mac 停用：`launchctl bootout gui/$(id -u)/com.cmtc.qtupload` |
 | 5 | 網站部署 | Cloudflare Pages（GitHub 整合） | 每次 push 到 `main` | 建置 → 1～3 分鐘上線 | 啟用中 |
 | 6 | 建置檢查 | GitHub Actions `.github/workflows/deploy.yml` | push 到 `main` 且動到網站核心檔 | Hugo 建置＋單檔 20 MiB 警戒 | 啟用中 |
-| 7 | 清除歷史金鑰 | ZCode 排程 `automation-8ab5db00-fc24-4730-a010-8e2547789991` | 每月 1～10 號 **14:30**（首次 2026-12-01） | 檢查影片是否傳完 → `rewrite_history.py --push` → 驗證 → 回報 | 啟用中；成功一次自動停止，失敗即停止並回報 |
+| 7 | 清除歷史金鑰 | （原 ZCode 排程 `automation-8ab5db00-…`，**已刪除**） | — | `rewrite_history.py --push` 改寫歷史＋強制推送＋驗證＋回報 | **已完成（2026-12-02）**：`94b9b10df8` → `df855bcfe5`；工單 #5089076 請 GitHub 清快取 |
 
 **已停用、不要再開**：Windows 上傳器 `QT-Upload-5090`（2026-09-25 停用，腳本已刪除）；舊 5090 節點的生成排程 `QT-Nightly-5090`／`QT-GenLoop-5090`／`QT-GenOnce-5090`／`QT-DailyReport-5090`（生成已完成，腳本已刪除）；雙機信箱派工。
 
@@ -409,8 +409,8 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 
 ## 14. 已知待辦與未決事項（細節與最新狀態在本機 `進度.md`）
 
-1. 【排程中】清除 GitHub 歷史裡的金鑰（§11 #7）。做完後 2026-05-17 之後的 commit SHA 都會改變。
-2. 【等影片傳完】停用 Mac launchd；`video-output/`（81 GB）是否刪除；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
+1. 【已完成 2026-12-02】清除 GitHub 歷史裡的金鑰（§11 #7）：`df855bcfe5`，工單 #5089076 已請 Support 清快取。2026-05-17 之後的 commit SHA 已全部改變。
+2. 【待本人在 Mac 操作】停用 Mac launchd 並同步 Mac 的 repo（`git reset --hard origin/main`）；`video-output/`（81 GB）與 `history-backup-*.bundle` 是否刪除；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
 3. Hermes cron 改指向 repo 內的腳本（目前跑的是 `%LOCALAPPDATA%\Hermes\scripts\` 的副本），並改用專案 `.venv` 的 Python（目前借用 Hermes 自己的 Python；使用者的規則是不借用 AI 工具自己的環境）。動 Hermes 目錄需本人同意。
 4. 待本人決定的小項：
    - 選單「生活故事」點進去是空頁（`content/testimonies/life-stories/_index.md` 是空檔，沒有文章列表）
@@ -420,7 +420,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
    - `/api/daily-reference` 對上游沒有逾時也沒有快取
    - 頁尾的 Google 自訂搜尋框是否移除（站內已有 `/search/`）
    - 搜尋是否改用 Pagefind（目前 4 分片 ≤ 10.42 MiB 且已改成輸入才下載，短期無壓力）
-5. 本機的 `video-pipeline/_new_settings.json`、`_claude2_settings.json` 已於 2026-11-27 刪除（本人同意）。它們的舊版本仍在 GitHub 歷史裡，由 §11 #7 的排程清除。
+5. 【已結案】`video-pipeline/_new_settings.json`、`_claude2_settings.json`：本機副本 2026-11-27 刪除（本人同意）、GitHub 歷史 2026-12-02 清除。
 
 ---
 
