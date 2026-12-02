@@ -230,8 +230,8 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | **Cloudflare Pages** | 專案 `cmtc` | 建置與上線、執行 `functions/api/*.js` |
 
 - **YouTube 上傳進度**：**已全部完成（2026-12-02）**：舊約 `1,861/1,861`、新約 `848/848`，合計 2,709 支；最後一班 2026-12-02 12:06，其後腳本自動退休。
-- **Mac 的上傳腳本已內建「收工保險」（`4b9a7041`）**：`tasks/mac-handover/upload_mac.sh` 開頭會檢查本機 `data/qtvideos.json`，新舊約全數上傳（且日期 ≥ 2026-12-01）後直接 `exit 0`，不再 pull／push。**改這支腳本時務必保留這段**，否則歷史改寫後 Mac 會用舊歷史做 rebase、把舊紀錄接回去。傳完後 Mac 的 `com.cmtc.qtupload` 可停用。
-- **GitHub 歷史金鑰清除已完成（2026-12-02）**：依使用者指示提早執行 `rewrite_history.py --push`（原本的 ZCode 排程已刪除）。改寫前 tip `94b9b10df8` → 改寫後 `df855bcfe5`；驗證通過（HEAD tree 不變、掃描 34,327 個文字版本金鑰 0 筆、Cloudflare Pages `success`）。**2026-05-17 之後所有 commit 的 SHA 都已改變**，舊文件引用的 SHA 會失效。備份 bundle 在 `video-output/history-backup-20261202.bundle`。後續：GitHub Support 工單 **#5089076**（2026-12-02 開立，含 PR 數 0、first-changed-commits `b6c3de14…`／`f14186a8…`）請 GitHub 清快取與 GC，回覆會寄到 `aweholy@gmail.com`；Mac 端待本人在 Mac 執行 `cd ~/qtproject && git fetch origin && git reset --hard origin/main` 與 `launchctl bootout gui/$(id -u)/com.cmtc.qtupload`。**不要再重跑 `rewrite_history.py`。**
+- **Mac 的上傳腳本已內建「收工保險」（`4b9a7041`）**：`tasks/mac-handover/upload_mac.sh` 開頭會檢查本機 `data/qtvideos.json`，新舊約全數上傳（且日期 ≥ 2026-12-01）後直接 `exit 0`，不再 pull／push。**改這支腳本時務必保留這段**，否則歷史改寫後 Mac 會用舊歷史做 rebase、把舊紀錄接回去。影片已全部傳完；Mac 的 `com.cmtc.qtupload` 已於 2026-12-03 由本人在 Mac 執行 `launchctl bootout`＋`launchctl disable` 永久停用。
+- **GitHub 歷史金鑰清除已完成（2026-12-02）**：依使用者指示提早執行 `rewrite_history.py --push`（原本的 ZCode 排程已刪除）。改寫前 tip `94b9b10df8` → 改寫後 `df855bcfe5`；驗證通過（HEAD tree 不變、掃描 34,327 個文字版本金鑰 0 筆、Cloudflare Pages `success`）。**2026-05-17 之後所有 commit 的 SHA 都已改變**，舊文件引用的 SHA 會失效。備份 bundle 在 `video-output/history-backup-20261202.bundle`。後續：GitHub Support 工單 **#5089076**（2026-12-02 開立，含 PR 數 0、first-changed-commits `b6c3de14…`／`f14186a8…`）請 GitHub 清快取與 GC，回覆會寄到 `aweholy@gmail.com`，等回覆即結案；Mac 端已於 2026-12-03 由本人同步（`git reset --hard origin/main`，HEAD `fa5e1645`）並 `bootout`＋`disable` 停用排程。**不要再重跑 `rewrite_history.py`。**
 - **不可在 Mac mini 生成影片**（ComfyUI＋CUDA 只在 Windows 的 5090 節點；且影片已全部生成完畢）。
 - **只有 Mac 可以上傳**。Windows 上傳器 `QT-Upload-5090` 已於 2026-09-25 停用、腳本已於 2026-11-27 刪除；兩台同時上傳會重複。
 - 從 Windows **連不到 Mac**（2026-11-27 實測：`.60` 無回應、`.59` 連線被拒）。要動 Mac 上的東西，請本人在 Mac 操作，或請他開啟「遠端登入」。
@@ -366,7 +366,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 | 1 | 當日QT 本機更新 | Hermes cron `7713df5c5e26`（`%LOCALAPPDATA%\Hermes\cron\jobs.json`）→ `scripts\daily_qt_local.py` | 每天 **00:05** | pull → 產生當日QT → commit → push；成功靜默、失敗才通知 | 啟用中。在 Hermes 停用該 cron |
 | 2 | 當日QT 備援 | GitHub Actions `.github/workflows/daily-qt.yml` | 00:05 與 04:30 觸發（常延遲 3.5～6.5 小時） | 同上；內容沒變就跳過 commit | 啟用中。停用該 workflow |
 | 3 | 當日QT 檢查 | Hermes cron `72e54234771a` → `scripts\check_daily_qt.py` | 每天 **07:30** | 檢查線上 `/today-qt/` 是否為今天；異常才通知 | 啟用中 |
-| 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | **影片已全部傳完（2026-12-02），腳本自動退休中**；待本人在 Mac 停用：`launchctl bootout gui/$(id -u)/com.cmtc.qtupload` |
+| 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | **已結案**：影片全部傳完（2026-12-02），本人已於 2026-12-03 在 Mac `bootout`＋`disable` 永久停用；不要再開 |
 | 5 | 網站部署 | Cloudflare Pages（GitHub 整合） | 每次 push 到 `main` | 建置 → 1～3 分鐘上線 | 啟用中 |
 | 6 | 建置檢查 | GitHub Actions `.github/workflows/deploy.yml` | push 到 `main` 且動到網站核心檔 | Hugo 建置＋單檔 20 MiB 警戒 | 啟用中 |
 | 7 | 清除歷史金鑰 | （原 ZCode 排程 `automation-8ab5db00-…`，**已刪除**） | — | `rewrite_history.py --push` 改寫歷史＋強制推送＋驗證＋回報 | **已完成（2026-12-02）**：`94b9b10df8` → `df855bcfe5`；工單 #5089076 請 GitHub 清快取 |
@@ -383,7 +383,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 - **網站端**：`layouts/qt-video/list.html`＋`static/js/qt-library.js` 讀 `/data/qtvideos.json` 動態渲染；文章頁不內嵌影片。
 - **兩代腳本**（都在 `video-pipeline/`）：第一代 `extract_text.py`＋`make_video.py`＋`batch_make.py`（靜態背景＋Edge TTS）；第二代 `comfy_talking_head.py`＋`nightly_head.py`（ComfyUI 數位主播，實際採用）。上傳相關：`yt_publish.py`、`build_qt_library.py`、`yt_first_run.bat`（首次安裝 Google API 套件）。
 - **不要做**：不要重跑生成腳本；不要同時讓兩台機器上傳；不要手改 `yt_uploaded.csv`；不要在 Mac 生成。
-- **上傳全部結束後**：停用 Mac 的 launchd；`video-output/`（81 GB）要不要刪由本人決定；`tasks/mac-handover/`、`tasks/progress/` 轉為歷史。
+- **上傳全部結束後**：Mac 的 launchd 已停用（2026-12-03，`bootout`＋`disable`）；`video-output/`（81 GB）要不要刪由本人決定；`tasks/mac-handover/`、`tasks/progress/` 轉為歷史。
 
 ---
 
@@ -410,7 +410,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 ## 14. 已知待辦與未決事項（細節與最新狀態在本機 `進度.md`）
 
 1. 【已完成 2026-12-02】清除 GitHub 歷史裡的金鑰（§11 #7）：`df855bcfe5`，工單 #5089076 已請 Support 清快取。2026-05-17 之後的 commit SHA 已全部改變。
-2. 【待本人在 Mac 操作】停用 Mac launchd 並同步 Mac 的 repo（`git reset --hard origin/main`）；`video-output/`（81 GB）與 `history-backup-*.bundle` 是否刪除；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
+2. 【已完成 2026-12-03】Mac launchd 已停用（`bootout`＋`disable`）、Mac repo 已同步新歷史（HEAD `fa5e1645`）。剩：`video-output/`（81 GB）與 `history-backup-*.bundle` 是否刪除（由本人決定）；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
 3. Hermes cron 改指向 repo 內的腳本（目前跑的是 `%LOCALAPPDATA%\Hermes\scripts\` 的副本），並改用專案 `.venv` 的 Python（目前借用 Hermes 自己的 Python；使用者的規則是不借用 AI 工具自己的環境）。動 Hermes 目錄需本人同意。
 4. 待本人決定的小項：
    - 選單「生活故事」點進去是空頁（`content/testimonies/life-stories/_index.md` 是空檔，沒有文章列表）
