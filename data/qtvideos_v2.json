@@ -247,14 +247,21 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 0,
+   "video_count": 1,
    "passage_count": 848,
    "books": [
     {
      "name": "馬太福音",
      "total": 96,
      "passages": 96,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2026-01-12",
+       "passage": "馬太福音 1：1~17",
+       "date": "2026-01-12",
+       "yt": "mErxovebHKs"
+      }
+     ]
     },
     {
      "name": "馬可福音",
