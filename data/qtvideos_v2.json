@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 11,
+   "video_count": 12,
    "passage_count": 848,
    "books": [
     {
@@ -320,6 +320,12 @@
        "passage": "馬太福音 5：27~37",
        "date": "2026-01-22",
        "yt": "68bOKPnIDN8"
+      },
+      {
+       "slug": "2026-01-23",
+       "passage": "馬太福音 5：38~48",
+       "date": "2026-01-23",
+       "yt": "SBCsp39ht_k"
       }
      ]
     },
