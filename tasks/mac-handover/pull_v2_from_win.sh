@@ -9,7 +9,7 @@ REPO="${HOME}/qtproject"
 CSV="${REPO}/video-pipeline/yt_uploaded_v2.csv"
 
 SRC=""
-for cand in "${HOME}/Desktop/區網共用/qt_v2_queue" "${HOME}/mnt/LANShare/qt_v2_queue"; do
+for cand in "/Volumes/區網共用/qt_v2_queue" "${HOME}/mnt/LANShare/qt_v2_queue" "${HOME}/Desktop/區網共用/qt_v2_queue"; do
   if [ -d "${cand}" ]; then
     SRC="${cand}"
     break

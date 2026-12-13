@@ -96,8 +96,8 @@ trap release_lock EXIT
 
 cd "${REPO}" || { log "找不到 repo：${REPO}"; exit 1; }
 
-# 1. 若桌面「區網共用」或 SMB 掛載有新成片，先增量同步到家目錄
-if [ -d "${HOME}/Desktop/區網共用/qt_v2_queue" ] || [ -d "${HOME}/mnt/LANShare/qt_v2_queue" ]; then
+# 1. 若 /Volumes/區網共用、SMB 掛載或桌面捷徑有新成片，先增量同步到家目錄（優先用 /Volumes 避開 launchd Desktop TCC）
+if [ -d "/Volumes/區網共用/qt_v2_queue" ] || [ -d "${HOME}/mnt/LANShare/qt_v2_queue" ] || [ -d "${HOME}/Desktop/區網共用/qt_v2_queue" ]; then
   bash "${HERE}/pull_v2_from_win.sh" >>"${LOG}" 2>&1 || true
 fi
 
