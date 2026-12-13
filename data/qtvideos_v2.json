@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 13,
+   "video_count": 14,
    "passage_count": 848,
    "books": [
     {
@@ -332,6 +332,12 @@
        "passage": "馬太福音 6：1~15",
        "date": "2026-01-24",
        "yt": "6f-7c4MjwTY"
+      },
+      {
+       "slug": "2026-01-25",
+       "passage": "馬太福音 6：16~24",
+       "date": "2026-01-25",
+       "yt": "BJ5pwkyaLs4"
       }
      ]
     },
