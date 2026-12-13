@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 5,
+   "video_count": 6,
    "passage_count": 848,
    "books": [
     {
@@ -284,6 +284,12 @@
        "passage": "馬太福音 3：1~10",
        "date": "2026-01-16",
        "yt": "eRYwzSgoQgs"
+      },
+      {
+       "slug": "2026-01-17",
+       "passage": "馬太福音 3：11~17",
+       "date": "2026-01-17",
+       "yt": "ePBJREzVpUw"
       }
      ]
     },
