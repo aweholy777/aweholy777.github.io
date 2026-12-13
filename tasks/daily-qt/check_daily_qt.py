@@ -1,8 +1,13 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日檢查「當日QT」GitHub Actions 排程。
-成功且頁面正常 → 完全不輸出（Hermes no_agent cron 空輸出＝不通知）。
-失敗／沒跑／頁面沒更新 → 輸出警示，由 cron 發訊息給使用者。
+"""每日 07:30 檢查線上 https://cmtc.tw/today-qt/ 是否已顯示今天日期。
+
+- 正常（頁面含今天日期）：記錄 OK 並靜默退出（exit 0）。
+- 異常（未更新）且帶 --auto-heal：直接呼叫 daily_qt_local.py（.venv 直跑＋失敗叫 OMP）補救。
 """
+from __future__ import annotations
+
+import argparse
 import datetime as dt
 import json
 import os
@@ -10,19 +15,52 @@ import re
 import subprocess
 import sys
 import urllib.request
+from pathlib import Path
 
-REPO = r"D:\AI成品\qtproject"
+REPO = Path(r"D:\AI成品\qtproject")
 GH_FULL = r"C:\Program Files\GitHub CLI\gh.exe"
+LOCAL_UPDATER = REPO / "tasks" / "daily-qt" / "daily_qt_local.py"
+LOG_FILE = REPO / "tasks" / "daily-qt" / "daily-qt-task.log"
 WORKFLOW = "daily-qt.yml"
 LIVE = "https://cmtc.tw/today-qt/"
 UA = "Mozilla/5.0 (cmtc-daily-qt-check)"
+TAIPEI_TZ = dt.timezone(dt.timedelta(hours=8))
 
 
-def sh(args, timeout=120):
+def taipei_today() -> str:
+    return dt.datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+
+
+def resolve_python() -> str:
+    exe = Path(sys.executable)
+    if exe.name.lower() == "pythonw.exe":
+        cand = exe.with_name("python.exe")
+        if cand.is_file():
+            return str(cand)
+    return str(exe)
+
+
+def log(msg: str) -> None:
+    ts = dt.datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(f"[{ts}] [check] {msg}\n")
+    except OSError:
+        pass
+
+
+def sh(args: list[str], timeout: int = 120):
     try:
         return subprocess.run(
-            args, capture_output=True, text=True, encoding="utf-8",
-            errors="replace", cwd=REPO, timeout=timeout,
+            args,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=str(REPO),
+            timeout=timeout,
         )
     except Exception:
         return None
@@ -37,57 +75,50 @@ def fetch_page() -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def main() -> int:
-    today = dt.datetime.now().strftime("%Y-%m-%d")
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--auto-heal", action="store_true", help="線上頁面未更新時自動呼叫 daily_qt_local.py 補產")
+    args = ap.parse_args(argv)
 
-    # 1) 以線上頁面為準：有今天日期就一切正常（不論排程怎麼跑、誰補的）
+    today = taipei_today()
     try:
         html = fetch_page()
-    except Exception as e:
-        print(f"⚠️ 抓不到 {LIVE}（{e}）")
-        return 0
+    except Exception as exc:
+        msg = f"⚠️ 抓不到 {LIVE}（{exc}）"
+        log(msg)
+        print(msg)
+        return 1
 
     if today in html:
-        return 0  # 靜默，不通知
+        log(f"OK 線上 {LIVE} 已更新為 {today}")
+        return 0
 
-    # 2) 頁面沒更新 → 找原因
     dates = re.findall(r"20\d{2}-\d{2}-\d{2}", html)
     shown = max(dates) if dates else "（找不到日期）"
-    print(f"❌ 今日QT頁面沒有更新（今天 {today}，頁面停在 {shown}）")
-    print(LIVE)
+    msg = f"❌ 今日QT頁面沒有更新（今天 {today}，頁面停在 {shown}）"
+    log(msg)
+    print(msg)
+
+    if args.auto_heal and LOCAL_UPDATER.is_file():
+        log("觸發 auto-heal：呼叫 daily_qt_local.py（含 OMP 備援）")
+        r = sh([resolve_python(), str(LOCAL_UPDATER)], timeout=420)
+        if r and r.returncode == 0:
+            log("auto-heal 完成（rc=0）")
+            return 0
+        log(f"auto-heal 失敗（rc={r.returncode if r else -1}）")
+        return 1
 
     gh = GH_FULL if os.path.exists(GH_FULL) else "gh"
-    r = sh([gh, "run", "list", "--workflow", WORKFLOW, "--limit", "1",
-            "--json", "conclusion,createdAt,url,databaseId"])
-    if r is None or r.returncode != 0:
-        print("\n（無法查詢 GitHub Actions 排程狀態）")
-        return 0
-    try:
-        runs = json.loads(r.stdout or "[]")
-    except Exception:
-        print("\n（排程狀態無法解析）")
-        return 0
-    if not runs:
-        print("\n（查不到「每日當日QT」排程紀錄）")
-        return 0
-
-    run = runs[0]
-    print(f"\n排程最新一次：{(run.get('createdAt') or '')[:10]} → {run.get('conclusion')}")
-    print(run.get("url") or "")
-
-    if run.get("conclusion") == "failure":
-        lr = sh([gh, "run", "view", str(run.get("databaseId")), "--log-failed"], timeout=180)
-        if lr is not None and lr.stdout:
-            raw = [ln for ln in lr.stdout.splitlines() if ln.strip()]
-            # 只留真正錯誤訊息，排除 git/清理雜訊
-            keys = ("錯誤", "Error", "error", "Traceback", "RuntimeError",
-                    "取得失敗", "HTTP Error", "raise ", 'File "')
-            hits = [ln for ln in raw if any(k in ln for k in keys)]
-            use = (hits[-8:] if hits else raw[-8:])
-            if use:
-                print("\n錯誤摘要：")
-                print("\n".join(use))
-    return 0
+    r = sh([gh, "run", "list", "--workflow", WORKFLOW, "--limit", "1", "--json", "conclusion,createdAt,url,databaseId"])
+    if r and r.returncode == 0:
+        try:
+            runs = json.loads(r.stdout or "[]")
+            if runs:
+                run = runs[0]
+                print(f"排程最新一次：{(run.get('createdAt') or '')[:10]} → {run.get('conclusion')} {run.get('url') or ''}")
+        except Exception:
+            pass
+    return 1
 
 
 if __name__ == "__main__":

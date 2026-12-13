@@ -270,11 +270,11 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 
 | 排程 | 時間（台北） | 用途 |
 |---|---|---|
-| 本機 Hermes cron `7713df5c5e26` → `daily_qt_local.py` | **00:05** | 準時產生＋push（成功靜默，失敗才通知） |
+| Windows 工作排程 `CMTC-DailyQT-Update` → `.venv\Scripts\pythonw.exe daily_qt_local.py` | **00:05**（含錯過開機自動補跑） | 本機 `.venv` 直跑產生＋push；失敗時自動呼叫 `omp`（`magpie/group/free-all`）補救 |
 | GitHub Actions `.github/workflows/daily-qt.yml` | `5 16 * * *` / `30 20 * * *` | 雙層備援（⚠️ GitHub schedule 實測常延遲 3.5～6.5 小時） |
-| 本機 Hermes cron `72e54234771a` → `check_daily_qt.py` | **07:30** | 檢查線上 `/today-qt/` 是否已更新，異常才通知 |
+| Windows 工作排程 `CMTC-DailyQT-Check` → `.venv\Scripts\pythonw.exe check_daily_qt.py --auto-heal` | **07:30** | 檢查線上 `/today-qt/` 是否已更新，未更新時自動觸發 `daily_qt_local.py` 補救 |
 
-> 兩支腳本的 repo 正本在 `tasks/daily-qt/`；cron 目前實際執行的是 `%LOCALAPPDATA%\Hermes\scripts\` 的副本（2026-11-27 兩邊內容相同）。要修改時改 repo 這份，再複製覆蓋過去（或把 cron 指向 repo 這份）。Hermes 目前是用它自己的 Python 執行（腳本只用標準庫）；較合規的做法是改用專案 `.venv` 的 Python（見 §14）。
+> 兩支腳本皆直接執行 repo 內的 `tasks/daily-qt/` 正本（使用專案 `.venv`，紀錄寫入 gitignored 的 `tasks/daily-qt/daily-qt-task.log`）；原 Hermes cron（`7713df5c5e26`、`72e54234771a`）已於 2026-12-13 停用。
 
 ### 手動補產指令
 ```powershell
@@ -363,9 +363,9 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 
 | # | 排程 | 在哪裡設定 | 時間（台北） | 做什麼 | 狀態／停用方式 |
 |---|---|---|---|---|---|
-| 1 | 當日QT 本機更新 | Hermes cron `7713df5c5e26`（`%LOCALAPPDATA%\Hermes\cron\jobs.json`）→ `scripts\daily_qt_local.py` | 每天 **00:05** | pull → 產生當日QT → commit → push；成功靜默、失敗才通知 | 啟用中。在 Hermes 停用該 cron |
+| 1 | 當日QT 本機更新 | Windows 工作排程 `CMTC-DailyQT-Update`（`.venv\Scripts\pythonw.exe tasks\daily-qt\daily_qt_local.py`） | 每天 **00:05**（錯過自動補跑） | `.venv` 直跑 pull → 產生當日QT → commit → push；失敗才呼叫 `omp`（`magpie/group/free-all`）補救 | 啟用中（log：`tasks/daily-qt/daily-qt-task.log`） |
 | 2 | 當日QT 備援 | GitHub Actions `.github/workflows/daily-qt.yml` | 00:05 與 04:30 觸發（常延遲 3.5～6.5 小時） | 同上；內容沒變就跳過 commit | 啟用中。停用該 workflow |
-| 3 | 當日QT 檢查 | Hermes cron `72e54234771a` → `scripts\check_daily_qt.py` | 每天 **07:30** | 檢查線上 `/today-qt/` 是否為今天；異常才通知 | 啟用中 |
+| 3 | 當日QT 檢查＋自癒 | Windows 工作排程 `CMTC-DailyQT-Check`（`.venv\Scripts\pythonw.exe tasks\daily-qt\check_daily_qt.py --auto-heal`） | 每天 **07:30**（錯過自動補跑） | 檢查線上 `/today-qt/` 是否為今天；沒更新時自動呼叫 `daily_qt_local.py` 補救 | 啟用中 |
 | 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | **已結案**：影片全部傳完（2026-12-02），本人已於 2026-12-03 在 Mac `bootout`＋`disable` 永久停用；不要再開 |
 | 5 | 網站部署 | Cloudflare Pages（GitHub 整合） | 每次 push 到 `main` | 建置 → 1～3 分鐘上線 | 啟用中 |
 | 6 | 建置檢查 | GitHub Actions `.github/workflows/deploy.yml` | push 到 `main` 且動到網站核心檔 | Hugo 建置＋單檔 20 MiB 警戒 | 啟用中 |
@@ -403,7 +403,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 | Google Search Console | 驗證檔 `static/googled33be0e0f13982a9.html`＋`baseof.html` 的 meta | 網站所有權驗證 | 勿刪 |
 | Google 自訂搜尋 | `cx=c517b71dd612249d`（`layouts/partials/google-search.html`，頁尾） | 第三方搜尋框 | 站內已有 `/search/`；日後可考慮移除 |
 | Google Fonts | Open Sans（`baseof.html`） | | 第三方 |
-| Hermes | 本機 AI 代理；cron 在 `%LOCALAPPDATA%\Hermes\cron\jobs.json`，腳本在 `%LOCALAPPDATA%\Hermes\scripts\` | 00:05 產生、07:30 檢查 | 腳本正本在 `tasks/daily-qt/`；不手改 Hermes 目錄裡的其他東西 |
+| Hermes | （已不再負責每日QT，2026-12-13 起停用 `7713df5c5e26`／`72e54234771a`） | | 改由 Windows 工作排程跑專案 `.venv`＋OMP 補救 |
 | ZCode | 排程 `automation-8ab5db00-fc24-4730-a010-8e2547789991` | 清除歷史金鑰 | 見 §11 |
 
 ---
@@ -412,7 +412,7 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 
 1. 【已完成 2026-12-02】清除 GitHub 歷史裡的金鑰（§11 #7）：`df855bcfe5`，工單 #5089076 已請 Support 清快取。2026-05-17 之後的 commit SHA 已全部改變。
 2. 【已完成 2026-12-03】Mac launchd 已停用（`bootout`＋`disable`）、Mac repo 已同步新歷史（HEAD `fa5e1645`）。剩：`video-output/`（81 GB）與 `history-backup-*.bundle` 是否刪除（由本人決定）；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
-3. Hermes cron 改指向 repo 內的腳本（目前跑的是 `%LOCALAPPDATA%\Hermes\scripts\` 的副本），並改用專案 `.venv` 的 Python（目前借用 Hermes 自己的 Python；使用者的規則是不借用 AI 工具自己的環境）。動 Hermes 目錄需本人同意。
+3. 【已完成 2026-12-13】每日當日QT 排程已從 Hermes 移轉至 Windows 工作排程（`CMTC-DailyQT-Update` 00:05、`CMTC-DailyQT-Check` 07:30），直跑專案 `.venv\Scripts\pythonw.exe`，失敗才自動呼叫 `omp --model magpie/group/free-all` 補救。
 4. 待本人決定的小項：
    - 選單「生活故事」點進去是空頁（`content/testimonies/life-stories/_index.md` 是空檔，沒有文章列表）
    - `www.cmtc.tw` 要不要加轉向規則自動轉到 `cmtc.tw`
