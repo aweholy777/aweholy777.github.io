@@ -40,7 +40,7 @@
     {{- end }}
 
     {{/* 按頁條件載入專屬 CSS，避免全站每頁白抓無用樣式 */}}
-    {{- if eq .Section "qt-video" }}
+    {{- if in (slice "qt-video" "qt-video-v2") .Section }}
     <link rel="stylesheet" href="{{ "css/qt-library.css" | relURL }}?v={{ printf "%.8s" (readFile "static/css/qt-library.css" | md5) }}">
     {{- end }}
     {{- if and (hasPrefix .RelPermalink "/daily-qt") (not .IsPage) }}

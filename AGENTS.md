@@ -226,7 +226,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | 角色 | 位置 | 負責項目 |
 |---|---|---|
 | **Windows 主機**（本機） | `D:\AI成品\qtproject` | 網站維護、建置驗證、每日 QT 自動產生與補產；存放影片成品（`video-output/`，81 GB） |
-| **Mac mini** | `192.168.68.60`，`/Users/haoguozi/qtproject` | **只負責** YouTube 滴傳：launchd `com.cmtc.qtupload`，每小時 :05 上傳 1 支（24h 上限 24） |
+| **Mac mini** | `192.168.68.231`，`/Users/haoguozi/qtproject` | **只負責** YouTube 滴傳：舊版 `com.cmtc.qtupload` 已結案停用；新版 v2（`upload_mac_v2.sh`／`com.cmtc.qtupload.v2`）待新約產完後啟用 |
 | **Cloudflare Pages** | 專案 `cmtc` | 建置與上線、執行 `functions/api/*.js` |
 
 - **YouTube 上傳進度**：**已全部完成（2026-12-02）**：舊約 `1,861/1,861`、新約 `848/848`，合計 2,709 支；最後一班 2026-12-02 12:06，其後腳本自動退休。
@@ -234,7 +234,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 - **GitHub 歷史金鑰清除已完成（2026-12-02）**：依使用者指示提早執行 `rewrite_history.py --push`（原本的 ZCode 排程已刪除）。改寫前 tip `94b9b10df8` → 改寫後 `df855bcfe5`；驗證通過（HEAD tree 不變、掃描 34,327 個文字版本金鑰 0 筆、Cloudflare Pages `success`）。**2026-05-17 之後所有 commit 的 SHA 都已改變**，舊文件引用的 SHA 會失效。備份 bundle 在 `video-output/history-backup-20261202.bundle`。後續：GitHub Support 工單 **#5089076**（2026-12-02 開立，含 PR 數 0、first-changed-commits `b6c3de14…`／`f14186a8…`）請 GitHub 清快取與 GC，回覆會寄到 `aweholy@gmail.com`，等回覆即結案；Mac 端已於 2026-12-03 由本人同步（`git reset --hard origin/main`，HEAD `fa5e1645`）並 `bootout`＋`disable` 停用排程。**不要再重跑 `rewrite_history.py`。**
 - **不可在 Mac mini 生成影片**（ComfyUI＋CUDA 只在 Windows 的 5090 節點；且影片已全部生成完畢）。
 - **只有 Mac 可以上傳**。Windows 上傳器 `QT-Upload-5090` 已於 2026-09-25 停用、腳本已於 2026-11-27 刪除；兩台同時上傳會重複。
-- 從 Windows **連不到 Mac**（2026-11-27 實測：`.60` 無回應、`.59` 連線被拒）。要動 Mac 上的東西，請本人在 Mac 操作，或請他開啟「遠端登入」。
+- Mac mini 2026-12-13 IP 為 `192.168.68.231`（Port 22 / 445 皆通；Windows 本機 IP 為 `192.168.68.230`，已於 `C:\區網共用\mac-connect.sh` 更新）。新版 v2 操作詳見 `tasks/mac-handover/README_v2.md`。
 - Mac 端腳本細節與回滾步驟見 `tasks/mac-handover/README.md`（macOS `/bin/bash` 3.2 變數一律寫 `${VAR}`）。
 
 ---
@@ -380,7 +380,8 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 - **目標**：每段 QT 經文一支 16:9 全文朗讀影片（數位主播）。同一段經文有多篇文章時只做日期最新那篇，所以是「新約 848 支＋舊約 1,861 支」，不是文章總數。
 - **生成**：已在 Windows 的 5090 節點（`C:\Users\user\qtproject`，ComfyUI＋InfiniteTalk）全部完成。成品在本機 `video-output/head/`（待傳區）與 `video-output/head/old/`（已傳歸檔），共約 2,700 支、81 GB，**不進 git**。本機不需要 ComfyUI。
 - **上傳**：Mac mini 每小時上傳 1 支到 YouTube 頻道 `@aweholy731`，流程：`yt_publish.py --auto --no-push --limit 1` → 寫入 `video-pipeline/yt_uploaded.csv`（**唯一權威紀錄**）→ `build_qt_library.py` 產生 `data/qtvideos.json` → `tasks/progress/gen_progress.py` 更新進度表 → commit＋push。
-- **網站端**：`layouts/qt-video/list.html`＋`static/js/qt-library.js` 讀 `/data/qtvideos.json` 動態渲染；文章頁不內嵌影片。
+- **網站端**：`layouts/qt-video/list.html`＋`static/js/qt-library.js` 依 `.Params.data_file` 動態渲染雙版本影音庫——`/qt-video/`（`舊版QT影音庫`、`data/qtvideos.json`）維持舊版 2,709 支不動；`/qt-video-v2/`（`新版QT影音庫`、`data/qtvideos_v2.json`）接新版影片；主選單 `QT影音庫` 下展開此兩項。
+- **新版 v2 管線（2026-12-13 建置）**：由 `D:\AI成品\qt新影片\程式\sync_to_lan.py` 將 `verified` 成片經 `C:\區網共用\qt_v2_queue`（Windows `192.168.68.230`）傳至 Mac `~/qt_new_videos/`；Mac 端依 `tasks/mac-handover/README_v2.md` 執行 `upload_mac_v2.sh`（呼叫 `yt_publish_v2.py` 依聖經卷序上傳＋`embed_v2_videos.py` 在經文下方/`1.` 標題上方嵌入播放器＋`build_qt_library_v2.py` 更新 `data/qtvideos_v2.json`），紀錄寫入獨立的 `video-pipeline/yt_uploaded_v2.csv`。
 - **兩代腳本**（都在 `video-pipeline/`）：第一代 `extract_text.py`＋`make_video.py`＋`batch_make.py`（靜態背景＋Edge TTS）；第二代 `comfy_talking_head.py`＋`nightly_head.py`（ComfyUI 數位主播，實際採用）。上傳相關：`yt_publish.py`、`build_qt_library.py`、`yt_first_run.bat`（首次安裝 Google API 套件）。
 - **不要做**：不要重跑生成腳本；不要同時讓兩台機器上傳；不要手改 `yt_uploaded.csv`；不要在 Mac 生成。
 - **上傳全部結束後**：Mac 的 launchd 已停用（2026-12-03，`bootout`＋`disable`）；`video-output/`（81 GB）要不要刪由本人決定；`tasks/mac-handover/`、`tasks/progress/` 轉為歷史。

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://Apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  com.cmtc.qtupload.v2.plist — 新版 QT 影片每小時 :05 排序滴傳排程
+  使用方式（先把 __REPO__ 與 __HOME__ 換成實際路徑後放到 ~/Library/LaunchAgents/）：
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.cmtc.qtupload.v2.plist
+  停用：
+    launchctl bootout gui/$(id -u)/com.cmtc.qtupload.v2
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.cmtc.qtupload.v2</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__REPO__/tasks/mac-handover/upload_mac_v2.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Minute</key>
+        <integer>5</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/upload_mac_v2.launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/upload_mac_v2.launchd.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin:__HOME__/.local/bin</string>
+        <key>LANG</key>
+        <string>zh_TW.UTF-8</string>
+        <key>LC_ALL</key>
+        <string>zh_TW.UTF-8</string>
+    </dict>
+</dict>
+</plist>

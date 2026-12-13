@@ -116,10 +116,21 @@ disableKinds = ["taxonomy", "term"]
     weight = 22
     parent = "daily-qt"
   [[menu.main]]
+    identifier = "qt-video"
     name = "QT影音庫"
-    pageRef = "qt-video"
+    pageRef = "qt-video-v2"
     weight = 23
     parent = "daily-qt"
+    [[menu.main]]
+      name = "新版QT影音庫"
+      pageRef = "qt-video-v2"
+      weight = 231
+      parent = "qt-video"
+    [[menu.main]]
+      name = "舊版QT影音庫"
+      pageRef = "qt-video"
+      weight = 232
+      parent = "qt-video"
   [[menu.main]]
     name = "讀經進度記錄表"
     url = "/daily-qt/biblereadingtracker/"

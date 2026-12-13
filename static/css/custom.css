@@ -270,6 +270,16 @@ th {
         transition-delay: 0s;
     }
 
+    /* E2. 第三層子菜單（向右展開） */
+    .menu__item ul.sub-menu .menu__item {
+        position: relative;
+    }
+    .menu__item ul.sub-menu .menu__item > ul.sub-menu {
+        left: 100%;
+        top: -1px;
+        border-radius: 4px;
+    }
+
     /* F. 子菜單連結樣式 */
     .menu__item ul.sub-menu .menu__link {
         display: block;

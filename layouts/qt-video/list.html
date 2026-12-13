@@ -1,8 +1,9 @@
 {{ define "main" }}
-{{ $lib := .Site.Data.qtvideos }}
+{{ $df := .Params.data_file | default "qtvideos" }}
+{{ $lib := index .Site.Data $df }}
 {{ $totalVideos := 0 }}{{ range $lib.testaments }}{{ $totalVideos = add $totalVideos .video_count }}{{ end }}
 {{ $jsonStr := $lib | jsonify }}
-{{ $jsonRes := resources.FromString "data/qtvideos.json" $jsonStr }}
+{{ $jsonRes := resources.FromString (printf "data/%s.json" $df) $jsonStr }}
 {{ $jsonVer := printf "%.8s" ($jsonStr | md5) }}
 <main class="main qtlib" role="main" data-qtlib-src="{{ $jsonRes.RelPermalink }}?v={{ $jsonVer }}">
   <header class="main__header qtlib__header">
