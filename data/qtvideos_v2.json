@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 9,
+   "video_count": 10,
    "passage_count": 848,
    "books": [
     {
@@ -308,6 +308,12 @@
        "passage": "馬太福音 5：1~16",
        "date": "2026-01-20",
        "yt": "iVnMzfQQKvs"
+      },
+      {
+       "slug": "2026-01-21",
+       "passage": "馬太福音 5：17~26",
+       "date": "2026-01-21",
+       "yt": "qiwJd3ausHY"
       }
      ]
     },
