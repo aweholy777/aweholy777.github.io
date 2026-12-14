@@ -8,13 +8,21 @@ OLD_DIR="${DEST}/old"
 REPO="${HOME}/qtproject"
 CSV="${REPO}/video-pipeline/yt_uploaded_v2.csv"
 
-SRC=""
-for cand in "/Volumes/區網共用/qt_v2_queue" "${HOME}/mnt/LANShare/qt_v2_queue" "${HOME}/Desktop/區網共用/qt_v2_queue"; do
-  if [ -d "${cand}" ]; then
-    SRC="${cand}"
-    break
-  fi
-done
+find_src() {
+  for cand in "/Volumes/區網共用/qt_v2_queue" "${HOME}/mnt/LANShare/qt_v2_queue" "${HOME}/Desktop/區網共用/qt_v2_queue"; do
+    if [ -d "${cand}" ]; then
+      printf '%s\n' "${cand}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+SRC="$(find_src || true)"
+if [ -z "${SRC}" ] && [ -x "${HOME}/.qt_smb_mount.sh" ]; then
+  bash "${HOME}/.qt_smb_mount.sh" || true
+  SRC="$(find_src || true)"
+fi
 
 if [ -z "${SRC}" ]; then
   echo "✗ 找不到來源目錄（已檢查 ~/Desktop/區網共用/qt_v2_queue 與 ~/mnt/LANShare/qt_v2_queue）"
