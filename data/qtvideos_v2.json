@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 37,
+   "video_count": 38,
    "passage_count": 848,
    "books": [
     {
@@ -476,6 +476,12 @@
        "passage": "馬太福音 14：13~21",
        "date": "2026-02-17",
        "yt": "CJpNFIHi19E"
+      },
+      {
+       "slug": "2026-02-18",
+       "passage": "馬太福音 14：22~36",
+       "date": "2026-02-18",
+       "yt": "OjN4SFrkZ-g"
       }
      ]
     },
