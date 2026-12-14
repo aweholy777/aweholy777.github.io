@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 27,
+   "video_count": 28,
    "passage_count": 848,
    "books": [
     {
@@ -416,6 +416,12 @@
        "passage": "馬太福音 11：1~19",
        "date": "2026-02-07",
        "yt": "A85yhU0kRoA"
+      },
+      {
+       "slug": "2026-02-08",
+       "passage": "馬太福音 11：20~30",
+       "date": "2026-02-08",
+       "yt": "QeQLk79xgVI"
       }
      ]
     },
