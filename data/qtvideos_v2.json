@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 20,
+   "video_count": 21,
    "passage_count": 848,
    "books": [
     {
@@ -374,6 +374,12 @@
        "passage": "馬太福音 8：23~34",
        "date": "2026-01-31",
        "yt": "PkiX3s9en10"
+      },
+      {
+       "slug": "2026-02-01",
+       "passage": "馬太福音 9：1~13",
+       "date": "2026-02-01",
+       "yt": "9GWmdgOsum0"
       }
      ]
     },
