@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 25,
+   "video_count": 26,
    "passage_count": 848,
    "books": [
     {
@@ -404,6 +404,12 @@
        "passage": "馬太福音 10：16~33",
        "date": "2026-02-05",
        "yt": "EGhQspwdNp4"
+      },
+      {
+       "slug": "2026-02-06",
+       "passage": "馬太福音 10：34~42",
+       "date": "2026-02-06",
+       "yt": "yGz6I5cGWwI"
       }
      ]
     },
