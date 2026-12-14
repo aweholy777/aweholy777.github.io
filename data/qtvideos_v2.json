@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 29,
+   "video_count": 30,
    "passage_count": 848,
    "books": [
     {
@@ -428,6 +428,12 @@
        "passage": "馬太福音 12：1~21",
        "date": "2026-02-09",
        "yt": "wexWVDY6O5w"
+      },
+      {
+       "slug": "2026-02-10",
+       "passage": "馬太福音 12：22~37",
+       "date": "2026-02-10",
+       "yt": "fLPlIk3krqA"
       }
      ]
     },
