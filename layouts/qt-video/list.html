@@ -1,29 +1,105 @@
 {{ define "main" }}
 {{ $df := .Params.data_file | default "qtvideos" }}
+{{ $isV2 := eq $df "qtvideos_v2" }}
+{{ $themeClass := cond $isV2 "qtlib--warm" "qtlib--cinema" }}
 {{ $lib := index .Site.Data $df }}
-{{ $totalVideos := 0 }}{{ range $lib.testaments }}{{ $totalVideos = add $totalVideos .video_count }}{{ end }}
+{{ $totalVideos := 0 }}
+{{ $totalPassages := 0 }}
+{{ range $lib.testaments }}
+  {{ $totalVideos = add $totalVideos .video_count }}
+  {{ $totalPassages = add $totalPassages .passage_count }}
+{{ end }}
+{{ $pctTotal := 0 }}
+{{ if gt $totalPassages 0 }}
+  {{ $pctTotal = int (math.Round (div (mul (float $totalVideos) 100.0) (float $totalPassages))) }}
+{{ end }}
 {{ $jsonStr := $lib | jsonify }}
 {{ $jsonRes := resources.FromString (printf "data/%s.json" $df) $jsonStr }}
 {{ $jsonVer := printf "%.8s" ($jsonStr | md5) }}
-<main class="main qtlib" role="main" data-qtlib-src="{{ $jsonRes.RelPermalink }}?v={{ $jsonVer }}">
-  <header class="main__header qtlib__header">
-    <h1 class="main__title">{{ .Title }}</h1>
-    {{ with .Content }}<div class="content main__content clearfix">{{ . }}</div>{{ end }}
-  </header>
+
+<main class="main qtlib {{ $themeClass }}" role="main" data-qtlib-src="{{ $jsonRes.RelPermalink }}?v={{ $jsonVer }}" data-qtlib-mode="{{ $df }}">
+  <section class="qtlib__hero">
+    <div class="qtlib__hero-top">
+      <div class="qtlib__hero-copy">
+        <span class="qtlib__eyebrow">{{ if $isV2 }}水彩繪本靈修影音系列{{ else }}聖經章節靈修影音典藏{{ end }}</span>
+        <h1 class="main__title qtlib__title">{{ .Title }}</h1>
+        {{ with .Content }}<div class="content main__content qtlib__subtitle">{{ . }}</div>{{ end }}
+      </div>
+      <div class="qtlib__hero-actions">
+        {{ if $isV2 }}
+        <a class="qtlib__switch" href="{{ "qt-video/" | relURL }}">切換舊版深色劇院庫 →</a>
+        {{ else }}
+        <a class="qtlib__switch" href="{{ "qt-video-v2/" | relURL }}">前往新版水彩繪本庫 →</a>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="qtlib__stats">
+      <div class="qtlib__progress-card">
+        <div class="qtlib__progress-head">
+          <span>全聖經收錄進度</span>
+          <strong>{{ $totalVideos }} / {{ $totalPassages }} 篇（{{ $pctTotal }}%）</strong>
+        </div>
+        <div class="qtlib__progress-track" aria-hidden="true">
+          <span class="qtlib__progress-fill" style="--pct: {{ $pctTotal }}%"></span>
+        </div>
+      </div>
+
+      <div class="qtlib__testament-pills" role="group" aria-label="約別快速篩選">
+        <button type="button" class="qtlib__tpill is-active" data-qtlib-t="">
+          全部 <span>{{ $totalVideos }}</span>
+        </button>
+        {{ range $t := $lib.testaments }}
+        <button type="button" class="qtlib__tpill" data-qtlib-t="{{ $t.id }}">
+          {{ $t.name }} <span>{{ $t.video_count }}/{{ $t.passage_count }}</span>
+        </button>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <div class="qtlib__mobile-nav">
+    <div class="qtlib__mobile-strip" data-qtlib-mobile-strip aria-label="快速切換書卷">
+      <button type="button" class="qtlib__mpill is-active" data-testament="" data-book="" data-name="全部影片">全部</button>
+      {{ range $t := $lib.testaments }}
+      <button type="button" class="qtlib__mpill" data-testament="{{ $t.id }}" data-book="" data-name="{{ $t.name }}全部">{{ $t.name }}</button>
+      {{ end }}
+    </div>
+    <button type="button" class="qtlib__drawer-btn" data-qtlib-drawer-btn aria-expanded="false" aria-controls="qtlib-sidebar">
+      66 卷目錄 ▾
+    </button>
+  </div>
 
   <div class="qtlib__layout">
-    <aside class="qtlib__sidebar" aria-label="聖經書卷目錄">
+    <aside id="qtlib-sidebar" class="qtlib__sidebar" data-qtlib-sidebar aria-label="聖經書卷目錄">
       <button type="button" class="qtlib__book qtlib__book--all is-active" data-testament="" data-book="" data-name="全部影片">
-        全部影片<span class="qtlib__n">{{ $totalVideos }}</span>
+        <span class="qtlib__book-row">
+          <span>全部影片</span>
+          <span class="qtlib__n">{{ $totalVideos }}</span>
+        </span>
       </button>
       {{ range $t := $lib.testaments }}
       <div class="qtlib__group">
-        <div class="qtlib__group-hd">{{ $t.name }}<span class="qtlib__gn">{{ $t.video_count }} / {{ $t.passage_count }}</span></div>
+        <div class="qtlib__group-hd">
+          <span>{{ $t.name }}</span>
+          <span class="qtlib__gn">{{ $t.video_count }} / {{ $t.passage_count }}</span>
+        </div>
         <ul class="qtlib__books">
           {{ range $b := $t.books }}
+          {{ $vCount := len $b.videos }}
+          {{ $bPct := 0 }}
+          {{ if gt $b.passages 0 }}
+            {{ $bPct = int (math.Round (div (mul (float $vCount) 100.0) (float $b.passages))) }}
+          {{ end }}
           <li>
-            <button type="button" class="qtlib__book" data-testament="{{ $t.id }}" data-book="{{ $b.name }}" data-name="{{ $b.name }}">
-              {{ $b.name }}<span class="qtlib__n">{{ len $b.videos }}{{ if lt (len $b.videos) $b.passages }}<span class="qtlib__prog">/{{ $b.passages }}</span>{{ end }}</span>
+            <button type="button" class="qtlib__book{{ if eq $vCount 0 }} is-empty{{ end }}" data-testament="{{ $t.id }}" data-book="{{ $b.name }}" data-name="{{ $b.name }}">
+              <span class="qtlib__book-row">
+                <span class="qtlib__book-name">{{ $b.name }}</span>
+                <span class="qtlib__n">{{ $vCount }}{{ if lt $vCount $b.passages }}<span class="qtlib__prog">/{{ $b.passages }}</span>{{ end }}</span>
+              </span>
+              <span class="qtlib__mini-track" aria-hidden="true">
+                <span class="qtlib__mini-fill" style="--pct: {{ $bPct }}%"></span>
+              </span>
             </button>
           </li>
           {{ end }}
@@ -34,8 +110,20 @@
 
     <section class="qtlib__content">
       <div class="qtlib__toolbar">
-        <h2 class="qtlib__current" data-qtlib-current>全部影片</h2>
-        <input type="search" class="qtlib__search" placeholder="搜尋經文或日期…" aria-label="搜尋影片" data-qtlib-search>
+        <div class="qtlib__heading-wrap">
+          <h2 class="qtlib__current" data-qtlib-current>全部影片</h2>
+          <span class="qtlib__count" data-qtlib-count>{{ $totalVideos }} 支</span>
+        </div>
+
+        <div class="qtlib__controls">
+          <button type="button" class="qtlib__sort" data-qtlib-sort aria-pressed="false" title="切換排序方式">
+            排序：書卷順序
+          </button>
+          <div class="qtlib__search-wrap">
+            <input type="search" class="qtlib__search" placeholder="搜尋經文、書卷或日期…" aria-label="搜尋影片" data-qtlib-search>
+            <button type="button" class="qtlib__clear" data-qtlib-clear hidden aria-label="清除搜尋">✕</button>
+          </div>
+        </div>
       </div>
 
       <div class="qtlib__grid" data-qtlib-grid>
@@ -49,16 +137,25 @@
       <div class="qtlib__empty" data-qtlib-empty hidden>沒有符合的影片</div>
     </section>
   </div>
-</main>
 
-<div class="qtlib__modal" data-qtlib-modal hidden>
-  <div class="qtlib__modal-backdrop" data-qtlib-close></div>
-  <div class="qtlib__modal-body" role="dialog" aria-modal="true" aria-label="影片播放">
-    <button type="button" class="qtlib__modal-close" data-qtlib-close aria-label="關閉">✕</button>
-    <div class="qtlib__player" data-qtlib-player></div>
-    <div class="qtlib__modal-title" data-qtlib-modal-title></div>
-  </div>
-</div>
+  <dialog class="qtlib__modal" closedby="any" aria-labelledby="qtlib-modal-title" data-qtlib-modal>
+    <div class="qtlib__modal-shell">
+      <div class="qtlib__modal-head">
+        <div class="qtlib__modal-meta">
+          <span class="qtlib__modal-book" data-qtlib-modal-book></span>
+          <h2 id="qtlib-modal-title" class="qtlib__modal-title" data-qtlib-modal-title>影片播放</h2>
+        </div>
+        <button type="button" class="qtlib__modal-close" data-qtlib-close aria-label="關閉">✕</button>
+      </div>
+      <div class="qtlib__player" data-qtlib-player></div>
+      <div class="qtlib__modal-foot">
+        <button type="button" class="qtlib__nav-btn" data-qtlib-prev>← 上一部</button>
+        <a class="qtlib__article-btn" data-qtlib-article href="#" hidden>閱讀此篇 QT 文章 ↗</a>
+        <button type="button" class="qtlib__nav-btn" data-qtlib-next>下一部 →</button>
+      </div>
+    </div>
+  </dialog>
+</main>
 
 {{ $jsVer := printf "%.8s" (readFile "static/js/qt-library.js" | md5) }}
 <script defer src="{{ "js/qt-library.js" | relURL }}?v={{ $jsVer }}"></script>
