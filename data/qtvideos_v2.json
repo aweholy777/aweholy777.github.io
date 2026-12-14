@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 32,
+   "video_count": 33,
    "passage_count": 848,
    "books": [
     {
@@ -446,6 +446,12 @@
        "passage": "馬太福音 13：1~17",
        "date": "2026-02-12",
        "yt": "YSw3veeKYak"
+      },
+      {
+       "slug": "2026-02-13",
+       "passage": "馬太福音 13：18~30",
+       "date": "2026-02-13",
+       "yt": "Izb5rZMN8pk"
       }
      ]
     },
