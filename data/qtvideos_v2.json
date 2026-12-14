@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 23,
+   "video_count": 24,
    "passage_count": 848,
    "books": [
     {
@@ -392,6 +392,12 @@
        "passage": "馬太福音 9：27~38",
        "date": "2026-02-03",
        "yt": "swFTlhSAJY4"
+      },
+      {
+       "slug": "2026-02-04",
+       "passage": "馬太福音 10：1~15",
+       "date": "2026-02-04",
+       "yt": "M7Twei6v-V0"
       }
      ]
     },
