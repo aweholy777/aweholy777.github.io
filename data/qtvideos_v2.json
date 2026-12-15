@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 41,
+   "video_count": 42,
    "passage_count": 848,
    "books": [
     {
@@ -500,6 +500,12 @@
        "passage": "馬太福音 15：29~39",
        "date": "2026-02-21",
        "yt": "ZL2COeyANNw"
+      },
+      {
+       "slug": "2026-02-22",
+       "passage": "馬太福音 16：1~12",
+       "date": "2026-02-22",
+       "yt": "CGPq68jspn0"
       }
      ]
     },
