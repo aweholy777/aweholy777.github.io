@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 39,
+   "video_count": 40,
    "passage_count": 848,
    "books": [
     {
@@ -488,6 +488,12 @@
        "passage": "馬太福音 15：1~20",
        "date": "2026-02-19",
        "yt": "Ez7RMAziH68"
+      },
+      {
+       "slug": "2026-02-20",
+       "passage": "馬太福音 15：21~28",
+       "date": "2026-02-20",
+       "yt": "7prNoqH67Hs"
       }
      ]
     },
