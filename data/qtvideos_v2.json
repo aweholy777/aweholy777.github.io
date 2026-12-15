@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 48,
+   "video_count": 49,
    "passage_count": 848,
    "books": [
     {
@@ -542,6 +542,12 @@
        "passage": "馬太福音 18：21~35",
        "date": "2026-02-28",
        "yt": "BR-u9nokY_E"
+      },
+      {
+       "slug": "2026-03-01",
+       "passage": "馬太福音 19：1~12",
+       "date": "2026-03-01",
+       "yt": "L-ddu0g7cvE"
       }
      ]
     },
