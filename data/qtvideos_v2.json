@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 54,
+   "video_count": 55,
    "passage_count": 848,
    "books": [
     {
@@ -578,6 +578,12 @@
        "passage": "馬太福音 20：29~34",
        "date": "2026-03-06",
        "yt": "RbN9aM8-l74"
+      },
+      {
+       "slug": "2026-03-07",
+       "passage": "馬太福音 21：1~11",
+       "date": "2026-03-07",
+       "yt": "f11Z_rNJ7MI"
       }
      ]
     },
