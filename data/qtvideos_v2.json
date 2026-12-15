@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 51,
+   "video_count": 52,
    "passage_count": 848,
    "books": [
     {
@@ -560,6 +560,12 @@
        "passage": "馬太福音 19：23~30",
        "date": "2026-03-03",
        "yt": "m_C4aEDSsNM"
+      },
+      {
+       "slug": "2026-03-04",
+       "passage": "馬太福音 20：1~16",
+       "date": "2026-03-04",
+       "yt": "2WTs5nw5WVI"
       }
      ]
     },
