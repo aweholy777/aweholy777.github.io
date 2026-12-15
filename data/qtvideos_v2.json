@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 56,
+   "video_count": 57,
    "passage_count": 848,
    "books": [
     {
@@ -590,6 +590,12 @@
        "passage": "馬太福音 21：12~22",
        "date": "2026-03-08",
        "yt": "FavlsSM-Kbo"
+      },
+      {
+       "slug": "2026-03-09",
+       "passage": "馬太福音 21：23~32",
+       "date": "2026-03-09",
+       "yt": "zHKFY_Gmblw"
       }
      ]
     },
