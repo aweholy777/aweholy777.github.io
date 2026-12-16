@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 81,
+   "video_count": 82,
    "passage_count": 848,
    "books": [
     {
@@ -740,6 +740,12 @@
        "passage": "馬太福音 27：27~44",
        "date": "2026-04-02",
        "yt": "azN_cl-PGv4"
+      },
+      {
+       "slug": "2026-04-03",
+       "passage": "馬太福音 27：45~56",
+       "date": "2026-04-03",
+       "yt": "EchPfSsLc2M"
       }
      ]
     },
