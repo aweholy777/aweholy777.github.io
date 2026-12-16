@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 84,
+   "video_count": 85,
    "passage_count": 848,
    "books": [
     {
@@ -758,6 +758,12 @@
        "passage": "馬太福音 28：1~10",
        "date": "2026-04-05",
        "yt": "i7-j0aH0By8"
+      },
+      {
+       "slug": "2026-04-06",
+       "passage": "馬太福音 28：11~20",
+       "date": "2026-04-06",
+       "yt": "bPTMQ39RqVs"
       }
      ]
     },
