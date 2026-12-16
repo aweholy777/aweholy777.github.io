@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 78,
+   "video_count": 79,
    "passage_count": 848,
    "books": [
     {
@@ -722,6 +722,12 @@
        "passage": "馬太福音 26：57~68",
        "date": "2026-03-30",
        "yt": "57WL61aJM1g"
+      },
+      {
+       "slug": "2026-03-31",
+       "passage": "馬太福音 26：69~75",
+       "date": "2026-03-31",
+       "yt": "CjIstuUOsmg"
       }
      ]
     },
