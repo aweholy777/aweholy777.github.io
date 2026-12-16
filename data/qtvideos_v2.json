@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 69,
+   "video_count": 70,
    "passage_count": 848,
    "books": [
     {
@@ -668,6 +668,12 @@
        "passage": "馬太福音 24：36~51",
        "date": "2026-03-21",
        "yt": "DmL8KwaqHTw"
+      },
+      {
+       "slug": "2026-03-22",
+       "passage": "馬太福音 25：1~13",
+       "date": "2026-03-22",
+       "yt": "hZGQGfFfxkA"
       }
      ]
     },
