@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 65,
+   "video_count": 66,
    "passage_count": 848,
    "books": [
     {
@@ -644,6 +644,12 @@
        "passage": "馬太福音 23：25~39",
        "date": "2026-03-17",
        "yt": "5MoBucu_sbU"
+      },
+      {
+       "slug": "2026-03-18",
+       "passage": "馬太福音 24：1~14",
+       "date": "2026-03-18",
+       "yt": "N6ld7zrbWY8"
       }
      ]
     },
