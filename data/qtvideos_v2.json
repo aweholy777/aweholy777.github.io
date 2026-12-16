@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 68,
+   "video_count": 69,
    "passage_count": 848,
    "books": [
     {
@@ -662,6 +662,12 @@
        "passage": "馬太福音 24：29~35",
        "date": "2026-03-20",
        "yt": "e9y648a1E2U"
+      },
+      {
+       "slug": "2026-03-21",
+       "passage": "馬太福音 24：36~51",
+       "date": "2026-03-21",
+       "yt": "DmL8KwaqHTw"
       }
      ]
     },
