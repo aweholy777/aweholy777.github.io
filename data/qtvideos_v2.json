@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 106,
+   "video_count": 107,
    "passage_count": 848,
    "books": [
     {
@@ -904,6 +904,12 @@
        "passage": "路加福音 3：10~20",
        "date": "2017-01-30",
        "yt": "e27XaKY2AqQ"
+      },
+      {
+       "slug": "2017-01-31",
+       "passage": "路加福音 3：21~38",
+       "date": "2017-01-31",
+       "yt": "qGDo7mT8Mzc"
       }
      ]
     },
