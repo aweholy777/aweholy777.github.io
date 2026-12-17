@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 91,
+   "video_count": 92,
    "passage_count": 848,
    "books": [
     {
@@ -807,6 +807,12 @@
        "passage": "馬可福音 15：39~47",
        "date": "2025-04-19",
        "yt": "LoxlnG1OFSo"
+      },
+      {
+       "slug": "2025-04-20",
+       "passage": "馬可福音 16：1~11",
+       "date": "2025-04-20",
+       "yt": "z2Ya-gav784"
       }
      ]
     },
