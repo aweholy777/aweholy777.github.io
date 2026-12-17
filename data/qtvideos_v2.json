@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 104,
+   "video_count": 105,
    "passage_count": 848,
    "books": [
     {
@@ -892,6 +892,12 @@
        "passage": "路加福音 2：39~52",
        "date": "2017-01-28",
        "yt": "BrauItnyeIw"
+      },
+      {
+       "slug": "2017-01-29",
+       "passage": "路加福音 3：1~9",
+       "date": "2017-01-29",
+       "yt": "qpMPvc-XUts"
       }
      ]
     },
