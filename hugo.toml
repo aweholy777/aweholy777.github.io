@@ -171,9 +171,17 @@ disableKinds = ["taxonomy", "term"]
     parent = "one-on-one"
 
 [[menu.main]]
+  identifier = "deep-calls-deep"
   name = "深淵響應"
   pageRef = "deep-calls-deep" # 假設連結到 content/deep-calls-deep.md
   weight = 60
+
+  [[menu.main]]
+    identifier = "cards"
+    name = "靈修圖卡"
+    url = "/cards/"
+    weight = 61
+    parent = "deep-calls-deep"
 
 [[menu.main]]
   identifier = "search"
