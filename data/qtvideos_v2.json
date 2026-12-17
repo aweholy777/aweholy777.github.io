@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 107,
+   "video_count": 108,
    "passage_count": 848,
    "books": [
     {
@@ -910,6 +910,12 @@
        "passage": "路加福音 3：21~38",
        "date": "2017-01-31",
        "yt": "qGDo7mT8Mzc"
+      },
+      {
+       "slug": "2017-02-01",
+       "passage": "路加福音 4：1~15",
+       "date": "2017-02-01",
+       "yt": "HreNt8uXDX0"
       }
      ]
     },
