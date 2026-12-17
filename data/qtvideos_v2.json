@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 101,
+   "video_count": 102,
    "passage_count": 848,
    "books": [
     {
@@ -874,6 +874,12 @@
        "passage": "路加福音 2：15~24",
        "date": "2017-01-26",
        "yt": "4b9gFAAygzY"
+      },
+      {
+       "slug": "2025-12-25",
+       "passage": "路加福音 2：25~35",
+       "date": "2025-12-25",
+       "yt": "OeooxAiqwaU"
       }
      ]
     },
