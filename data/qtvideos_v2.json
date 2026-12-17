@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 85,
+   "video_count": 86,
    "passage_count": 848,
    "books": [
     {
@@ -771,7 +771,14 @@
      "name": "馬可福音",
      "total": 61,
      "passages": 61,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2025-04-14",
+       "passage": "馬可福音 12：1~12",
+       "date": "2025-04-14",
+       "yt": "UGfG79-bWzs"
+      }
+     ]
     },
     {
      "name": "路加福音",
