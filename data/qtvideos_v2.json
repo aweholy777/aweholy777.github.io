@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 113,
+   "video_count": 114,
    "passage_count": 848,
    "books": [
     {
@@ -946,6 +946,12 @@
        "passage": "路加福音 5：27~39",
        "date": "2017-02-06",
        "yt": "Be3-gLOKc9o"
+      },
+      {
+       "slug": "2017-02-07",
+       "passage": "路加福音 6：1~11",
+       "date": "2017-02-07",
+       "yt": "1nVfnzT8oas"
       }
      ]
     },
