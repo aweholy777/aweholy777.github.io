@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 116,
+   "video_count": 117,
    "passage_count": 848,
    "books": [
     {
@@ -964,6 +964,12 @@
        "passage": "路加福音 6：27~38",
        "date": "2017-02-09",
        "yt": "ACoMUNXEy8s"
+      },
+      {
+       "slug": "2017-02-10",
+       "passage": "路加福音 6：39~49",
+       "date": "2017-02-10",
+       "yt": "SWSHBGTLDuA"
       }
      ]
     },
