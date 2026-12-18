@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 119,
+   "video_count": 120,
    "passage_count": 848,
    "books": [
     {
@@ -982,6 +982,12 @@
        "passage": "路加福音 7：18~35",
        "date": "2017-02-12",
        "yt": "ZhAErjCcduA"
+      },
+      {
+       "slug": "2017-02-13",
+       "passage": "路加福音 7：36~50",
+       "date": "2017-02-13",
+       "yt": "QdoTQIdBZSw"
       }
      ]
     },
