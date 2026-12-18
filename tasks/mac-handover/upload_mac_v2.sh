@@ -96,9 +96,11 @@ trap release_lock EXIT
 
 cd "${REPO}" || { log "找不到 repo：${REPO}"; exit 1; }
 
-# 1. 從區網同步新成片進家目錄（若 SMB 斷線且本機有 .qt_smb_mount.sh 會自動重掛）
-if [ -d "/Volumes/區網共用/qt_v2_queue" ] || [ -d "${HOME}/mnt/LANShare/qt_v2_queue" ] || [ -d "${HOME}/Desktop/區網共用/qt_v2_queue" ] || [ -x "${HOME}/.qt_smb_mount.sh" ]; then
-  bash "${HERE}/pull_v2_from_win.sh" >>"${LOG}" 2>&1 || true
+# 1. 改由 Windows 端透過 SSH 主動推入 ~/qt_new_videos（若仍需 Mac 端走 SMB 拉檔，執行時設 ENABLE_SMB_PULL=1）
+if [ "${ENABLE_SMB_PULL:-0}" = "1" ]; then
+  if [ -d "/Volumes/區網共用/qt_v2_queue" ] || [ -d "${HOME}/mnt/LANShare/qt_v2_queue" ] || [ -d "${HOME}/Desktop/區網共用/qt_v2_queue" ] || [ -x "${HOME}/.qt_smb_mount.sh" ]; then
+    bash "${HERE}/pull_v2_from_win.sh" >>"${LOG}" 2>&1 || true
+  fi
 fi
 
 # 2. 檢查暫停旗標
@@ -140,35 +142,44 @@ git diff --name-only HEAD -- content/daily-qt | while IFS= read -r f; do
   [ -n "${f}" ] && git add -- "${f}"
 done
 
+PUSH_OK=0
 if [ -n "$(git status --porcelain -- video-pipeline/yt_uploaded_v2.csv data/qtvideos_v2.json content/daily-qt)" ]; then
   git commit -m "mac v2 upload: $(date '+%Y-%m-%d %H:%M')" >>"${LOG}" 2>&1
   if git pull --rebase --autostash >>"${LOG}" 2>&1 && git push >>"${LOG}" 2>&1; then
+    PUSH_OK=1
     log "已 push 至 main（Cloudflare Pages 將自動更新網站）"
   else
     log "⚠️ git push 失敗，留待下一班重試"
   fi
 else
   log "本次無新上傳或文章無變動。"
+  unpushed="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 1)"
+  if [ "${unpushed}" = "0" ]; then
+    PUSH_OK=1
+  fi
 fi
 
-# 7. 把已上傳（存在於 yt_uploaded_v2.csv）的資料夾搬入 old/
+# 7. 把已上傳（存在於 yt_uploaded_v2.csv）的資料夾搬入 old/；確認已 push 成功後只保留最近 KEEP_OLD 筆
+KEEP_OLD="${KEEP_OLD:-48}"
 mkdir -p "${OLD_DIR}"
-"${PY3}" - "${CSV}" "${SRC_DIR}" "${OLD_DIR}" <<'PYEOF'
+"${PY3}" - "${CSV}" "${SRC_DIR}" "${OLD_DIR}" "${PUSH_OK}" "${KEEP_OLD}" <<'PYEOF' 2>&1 | tee -a "${LOG}"
 import csv, shutil, sys
 from pathlib import Path
 
 csv_path, src_dir, old_dir = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+push_ok = sys.argv[4] == "1"
+keep_old = max(int(sys.argv[5]), 0)
 if not csv_path.is_file():
     sys.exit(0)
-done_ids = set()
+done_order = {}
 with csv_path.open(encoding="utf-8-sig", newline="") as fh:
-    for row in csv.DictReader(fh):
+    for idx, row in enumerate(csv.DictReader(fh)):
         aid = (row.get("article_id") or "").strip()
         if aid:
-            done_ids.add(aid)
+            done_order[aid] = ((row.get("uploaded_at") or "").strip(), idx)
 
 moved = 0
-for aid in sorted(done_ids):
+for aid in sorted(done_order):
     p = src_dir / aid
     if p.is_dir():
         dst = old_dir / aid
@@ -176,7 +187,19 @@ for aid in sorted(done_ids):
             shutil.rmtree(dst)
         shutil.move(str(p), str(dst))
         moved += 1
-print(f"已歸檔 {moved} 個資料夾到 old/")
+
+pruned = 0
+if push_ok:
+    old_dirs = [d for d in old_dir.iterdir() if d.is_dir()]
+    old_dirs.sort(
+        key=lambda d: done_order.get(d.name, ("", -1)),
+        reverse=True,
+    )
+    for d in old_dirs[keep_old:]:
+        shutil.rmtree(d)
+        pruned += 1
+
+print(f"已歸檔 {moved} 個資料夾到 old/，保留最新 {keep_old} 個、清理舊檔 {pruned} 個（push_ok={push_ok}）")
 PYEOF
 
 log "=== v2 完成 ==="
