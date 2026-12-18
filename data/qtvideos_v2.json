@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 108,
+   "video_count": 109,
    "passage_count": 848,
    "books": [
     {
@@ -916,6 +916,12 @@
        "passage": "路加福音 4：1~15",
        "date": "2017-02-01",
        "yt": "HreNt8uXDX0"
+      },
+      {
+       "slug": "2017-02-02",
+       "passage": "路加福音 4：16~30",
+       "date": "2017-02-02",
+       "yt": "nSUO8vJojQQ"
       }
      ]
     },
