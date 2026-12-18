@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 125,
+   "video_count": 126,
    "passage_count": 848,
    "books": [
     {
@@ -572,6 +572,12 @@
        "passage": "馬太福音 20：17~28",
        "date": "2026-03-05",
        "yt": "BPd1fJSybmM"
+      },
+      {
+       "slug": "2021-03-05",
+       "passage": "馬太福音 20：17~34",
+       "date": "2021-03-05",
+       "yt": "398vyAGsZOI"
       },
       {
        "slug": "2026-03-06",
