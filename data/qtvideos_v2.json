@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 142,
+   "video_count": 143,
    "passage_count": 848,
    "books": [
     {
@@ -873,6 +873,12 @@
        "passage": "馬可福音 2：23~3：6",
        "date": "2019-01-06",
        "yt": "CPJpfg1Pcik"
+      },
+      {
+       "slug": "2019-01-07",
+       "passage": "馬可福音 3：7~19",
+       "date": "2019-01-07",
+       "yt": "Jns9k6-mmAA"
       },
       {
        "slug": "2025-04-14",
