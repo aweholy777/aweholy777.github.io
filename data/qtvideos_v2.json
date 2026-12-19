@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 136,
+   "video_count": 137,
    "passage_count": 848,
    "books": [
     {
@@ -838,6 +838,12 @@
      "total": 61,
      "passages": 61,
      "videos": [
+      {
+       "slug": "2019-01-01",
+       "passage": "馬可福音 1：1~15",
+       "date": "2019-01-01",
+       "yt": "xG7rrgBQVTs"
+      },
       {
        "slug": "2025-04-14",
        "passage": "馬可福音 12：1~12",
