@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 138,
+   "video_count": 139,
    "passage_count": 848,
    "books": [
     {
@@ -849,6 +849,12 @@
        "passage": "馬可福音 1：16~34",
        "date": "2019-01-02",
        "yt": "MutecgWvhO4"
+      },
+      {
+       "slug": "2019-01-03",
+       "passage": "馬可福音 1：35~45",
+       "date": "2019-01-03",
+       "yt": "yrWRXMgFyWg"
       },
       {
        "slug": "2025-04-14",
