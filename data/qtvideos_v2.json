@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 146,
+   "video_count": 147,
    "passage_count": 848,
    "books": [
     {
@@ -897,6 +897,12 @@
        "passage": "馬可福音 4：21~29",
        "date": "2019-01-10",
        "yt": "f1KS2or_PsI"
+      },
+      {
+       "slug": "2019-01-11",
+       "passage": "馬可福音 4：30~41",
+       "date": "2019-01-11",
+       "yt": "7Iv0Hjp50Yg"
       },
       {
        "slug": "2025-04-14",
