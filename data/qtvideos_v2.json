@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 149,
+   "video_count": 150,
    "passage_count": 848,
    "books": [
     {
@@ -915,6 +915,12 @@
        "passage": "馬可福音 5：21~43",
        "date": "2019-01-13",
        "yt": "S2oAbq9cLoc"
+      },
+      {
+       "slug": "2019-01-14",
+       "passage": "馬可福音 6：1~13",
+       "date": "2019-01-14",
+       "yt": "QZrujchJAZg"
       },
       {
        "slug": "2025-04-14",
