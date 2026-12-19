@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 132,
+   "video_count": 133,
    "passage_count": 848,
    "books": [
     {
@@ -776,6 +776,12 @@
        "passage": "馬太福音 27：11~26",
        "date": "2021-03-31",
        "yt": "maDRkTI_jAQ"
+      },
+      {
+       "slug": "2023-04-06",
+       "passage": "馬太福音 27：15~26",
+       "date": "2023-04-06",
+       "yt": "zxiQSqsZePA"
       },
       {
        "slug": "2026-04-02",
