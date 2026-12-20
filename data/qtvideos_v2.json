@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 156,
+   "video_count": 157,
    "passage_count": 848,
    "books": [
     {
@@ -957,6 +957,12 @@
        "passage": "馬可福音 7：24~37",
        "date": "2019-01-20",
        "yt": "yGydWVGu88Y"
+      },
+      {
+       "slug": "2019-01-21",
+       "passage": "馬可福音 8：1~13",
+       "date": "2019-01-21",
+       "yt": "Tq2myNLt1RA"
       },
       {
        "slug": "2025-04-14",
