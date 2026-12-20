@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 158,
+   "video_count": 159,
    "passage_count": 848,
    "books": [
     {
@@ -969,6 +969,12 @@
        "passage": "馬可福音 8：14~26",
        "date": "2019-01-22",
        "yt": "A9qYW8mwhSs"
+      },
+      {
+       "slug": "2024-01-23",
+       "passage": "馬可福音 8：27~ 9：1",
+       "date": "2024-01-23",
+       "yt": "xcO6m-Jlq-c"
       },
       {
        "slug": "2025-04-14",
