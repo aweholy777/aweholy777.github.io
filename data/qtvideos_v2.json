@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 174,
+   "video_count": 175,
    "passage_count": 848,
    "books": [
     {
@@ -1071,6 +1071,12 @@
        "passage": "馬可福音 12：35~44",
        "date": "2019-02-07",
        "yt": "9TYqcl7_ipo"
+      },
+      {
+       "slug": "2019-02-08",
+       "passage": "馬可福音 13：1~13",
+       "date": "2019-02-08",
+       "yt": "u0WowiQbJ0U"
       },
       {
        "slug": "2025-04-15",
