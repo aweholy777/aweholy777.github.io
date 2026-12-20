@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 170,
+   "video_count": 171,
    "passage_count": 848,
    "books": [
     {
@@ -1041,6 +1041,12 @@
        "passage": "馬可福音 11：15 ~ 25",
        "date": "2020-04-06",
        "yt": "G6csoJPCH10"
+      },
+      {
+       "slug": "2019-02-03",
+       "passage": "馬可福音 11：20~33",
+       "date": "2019-02-03",
+       "yt": "0_qzy9u3AHc"
       },
       {
        "slug": "2025-04-14",
