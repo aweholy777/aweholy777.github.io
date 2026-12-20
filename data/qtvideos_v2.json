@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 164,
+   "video_count": 165,
    "passage_count": 848,
    "books": [
     {
@@ -1005,6 +1005,12 @@
        "passage": "馬可福音 10：1~ 16",
        "date": "2024-01-28",
        "yt": "_7zmMPra7Ik"
+      },
+      {
+       "slug": "2024-01-29",
+       "passage": "馬可福音 10：17~ 31",
+       "date": "2024-01-29",
+       "yt": "K5_LToJDhF8"
       },
       {
        "slug": "2025-04-14",
