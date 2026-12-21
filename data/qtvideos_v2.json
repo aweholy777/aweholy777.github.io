@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 193,
+   "video_count": 194,
    "passage_count": 848,
    "books": [
     {
@@ -1264,6 +1264,12 @@
        "passage": "路加福音 1：67~70",
        "date": "2017-01-24",
        "yt": "_aZZ580AM1I"
+      },
+      {
+       "slug": "2022-01-06",
+       "passage": "路加福音 1：67~80",
+       "date": "2022-01-06",
+       "yt": "zBioxOJG0Dg"
       },
       {
        "slug": "2017-01-25",
