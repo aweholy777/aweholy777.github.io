@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 186,
+   "video_count": 187,
    "passage_count": 848,
    "books": [
     {
@@ -1167,6 +1167,12 @@
        "passage": "馬可福音 15：25~38",
        "date": "2025-04-18",
        "yt": "mMx47gJBP8w"
+      },
+      {
+       "slug": "2018-03-30",
+       "passage": "馬可福音 15：25~39",
+       "date": "2018-03-30",
+       "yt": "BImFSeMT7lM"
       },
       {
        "slug": "2025-04-19",
