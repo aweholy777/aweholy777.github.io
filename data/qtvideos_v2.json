@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 178,
+   "video_count": 179,
    "passage_count": 848,
    "books": [
     {
@@ -1095,6 +1095,12 @@
        "passage": "馬可福音 14：1~9",
        "date": "2018-03-26",
        "yt": "a-1qarikq0Q"
+      },
+      {
+       "slug": "2019-02-11",
+       "passage": "馬可福音 14：1~11",
+       "date": "2019-02-11",
+       "yt": "LPQBWOV73b4"
       },
       {
        "slug": "2025-04-15",
