@@ -29,12 +29,33 @@ python D:\AI成品\qt新影片\程式\sync_to_lan.py --testament nt
 bash ~/Desktop/區網共用/mac-connect.sh
 ```
 
-### 2.2 更新 repo 並把影片拉進 Mac 家目錄（避開 macOS Desktop TCC 權限阻擋）
+### 2.2 更新 repo，並讓 Mac 從 Google Drive 補齊成片
+
+成片在 `cmtc0411@gmail.com` 的 Google Drive「`QT影音備份/新版_v2/<id>/`」。Mac 會依聖經卷序、
+跳過 `video-pipeline/yt_uploaded_v2.csv` 已上傳的經文，把還沒上傳的成片（預設一次最多 5 支）
+抓進 `~/qt_new_videos`，每檔都比對 Drive 回報的 `size` 與 `md5Checksum` 後才落地。
+
 ```bash
 cd ~/qtproject
 git pull --rebase --autostash origin main
-bash tasks/mac-handover/pull_v2_from_win.sh
+bash tasks/mac-handover/upload_mac_v2.sh --check   # 看 Drive 憑證、待傳隊列
+bash tasks/mac-handover/upload_mac_v2.sh           # 內含 pull_v2_from_drive.py（下載＋核對）
 ```
+
+憑證放家目錄、**不進 git repo**（從 Windows 用 AirDrop／隨身碟複製）：
+
+| 檔案 | 說明 |
+|---|---|
+| `~/.cmtc-drive-secrets/token.json` | `cmtc0411@gmail.com` 的 Drive 授權（過期會自動 refresh 並回寫） |
+| `~/.cmtc-drive-secrets/client_secret.json` | OAuth 用戶端憑證，重新授權時才需要 |
+
+只想先看會抓哪幾支（不下載、不連網）：
+
+```bash
+python3 tasks/mac-handover/pull_v2_from_drive.py --dry-run
+```
+
+舊的 SMB 拉檔流程仍保留，執行時加 `ENABLE_SMB_PULL=1` 才會走 `pull_v2_from_win.sh`。
 
 ### 2.3 先檢查隊列順序與試傳 1 支（確認是從馬太福音第 1 章開始）
 ```bash
