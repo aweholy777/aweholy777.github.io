@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 206,
+   "video_count": 207,
    "passage_count": 848,
    "books": [
     {
@@ -1504,6 +1504,12 @@
        "passage": "路加福音 9：18~36",
        "date": "2022-02-02",
        "yt": "SKfGegmWBcY"
+      },
+      {
+       "slug": "2017-02-20",
+       "passage": "路加福音 9：28~45",
+       "date": "2017-02-20",
+       "yt": "uoiRHcrEmz8"
       }
      ]
     },
