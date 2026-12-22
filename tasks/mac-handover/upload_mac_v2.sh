@@ -2,7 +2,7 @@
 # upload_mac_v2.sh — 新版 QT 影片 Mac mini 排序滴傳（每小時 :05 執行 1 支）
 #
 # 流程：
-#   1. 先從區網共用同步新成片進 ~/qt_new_videos（若掛載點存在）
+#   1. 先從 Google Drive（QT影音備份/新版_v2）補齊尚未上傳主頻道的成片
 #   2. git pull --rebase --autostash
 #   3. yt_publish_v2.py --auto --limit 1（嚴格依聖經書卷順序、public、含縮圖、寫入 yt_uploaded_v2.csv）
 #   4. embed_v2_videos.py --apply（在對應 QT 文章的經文下方、「1. ...」標題上方嵌入播放器）
@@ -64,6 +64,7 @@ if [ "${CHECK_ONLY}" = "1" ]; then
   log "csv 已上傳  : $(( $(wc -l < "${CSV}" 2>/dev/null || echo 1) - 1 )) 支"
   log "過去24小時  : ${last24} 支（上限 ${DAILY_CAP}）"
   log "憑證        : client_secret=$([ -f "${REPO}/video-pipeline/client_secret.json" ] && echo 有 || echo 缺) / yt_token=$([ -f "${REPO}/video-pipeline/yt_token.json" ] && echo 有 || echo 缺)"
+  log "Drive 憑證  : token=$([ -f "${HOME}/.cmtc-drive-secrets/token.json" ] && echo 有 || echo 缺) / client_secret=$([ -f "${HOME}/.cmtc-drive-secrets/client_secret.json" ] && echo 有 || echo 缺)"
   exit 0
 fi
 
@@ -96,11 +97,15 @@ trap release_lock EXIT
 
 cd "${REPO}" || { log "找不到 repo：${REPO}"; exit 1; }
 
-# 1. 改由 Windows 端透過 SSH 主動推入 ~/qt_new_videos（若仍需 Mac 端走 SMB 拉檔，執行時設 ENABLE_SMB_PULL=1）
+# 1. 從 Google Drive「QT影音備份/新版_v2」補齊尚未上傳主頻道的成片（憑證放 ~/.cmtc-drive-secrets，不進 git repo）
+#    斷網或 Drive API 失敗只會印警告，`|| true` 確保不中斷後面本機既有緩衝的上傳。
+#    仍需改走區網共用 SMB 拉檔時，執行時設 ENABLE_SMB_PULL=1。
 if [ "${ENABLE_SMB_PULL:-0}" = "1" ]; then
   if [ -d "/Volumes/區網共用/qt_v2_queue" ] || [ -d "${HOME}/mnt/LANShare/qt_v2_queue" ] || [ -d "${HOME}/Desktop/區網共用/qt_v2_queue" ] || [ -x "${HOME}/.qt_smb_mount.sh" ]; then
     bash "${HERE}/pull_v2_from_win.sh" >>"${LOG}" 2>&1 || true
   fi
+else
+  "${PY}" "${HERE}/pull_v2_from_drive.py" --dest "${SRC_DIR}" >>"${LOG}" 2>&1 || true
 fi
 
 # 2. 檢查暫停旗標
