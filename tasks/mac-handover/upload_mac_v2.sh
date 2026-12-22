@@ -105,14 +105,15 @@ if [ "${ENABLE_SMB_PULL:-0}" = "1" ]; then
     bash "${HERE}/pull_v2_from_win.sh" >>"${LOG}" 2>&1 || true
   fi
 else
-  "${PY}" "${HERE}/pull_v2_from_drive.py" --dest "${SRC_DIR}" >>"${LOG}" 2>&1 || true
+  "${PY}" "${HERE}/pull_v2_from_drive.py" --dest "${SRC_DIR}" --buffer "${PULL_BUFFER:-24}" --batch "${PULL_BATCH:-5}" >>"${LOG}" 2>&1 || true
 fi
 
 # 2. 檢查暫停旗標
 if [ -f "${PAUSE_FLAG}" ]; then
   until_epoch="$(tr -dc '0-9' < "${PAUSE_FLAG}")"
   if [ -n "${until_epoch}" ] && [ "${until_epoch}" -gt "$(date +%s)" ]; then
-    log "暫停中（到 $(date -r "${until_epoch}" '+%Y-%m-%d %H:%M')），本次跳過。"
+    until_fmt="$(date -r "${until_epoch}" '+%Y-%m-%d %H:%M' 2>/dev/null || date -d "@${until_epoch}" '+%Y-%m-%d %H:%M' 2>/dev/null || echo "${until_epoch}")"
+    log "暫停中（到 ${until_fmt}），本次跳過。"
     exit 0
   fi
   rm -f "${PAUSE_FLAG}"
@@ -149,7 +150,7 @@ done
 
 PUSH_OK=0
 if [ -n "$(git status --porcelain -- video-pipeline/yt_uploaded_v2.csv data/qtvideos_v2.json content/daily-qt)" ]; then
-  git commit -m "mac v2 upload: $(date '+%Y-%m-%d %H:%M')" >>"${LOG}" 2>&1
+  git commit -m "v2 upload: $(date '+%Y-%m-%d %H:%M')" >>"${LOG}" 2>&1
   if git pull --rebase --autostash >>"${LOG}" 2>&1 && git push >>"${LOG}" 2>&1; then
     PUSH_OK=1
     log "已 push 至 main（Cloudflare Pages 將自動更新網站）"
