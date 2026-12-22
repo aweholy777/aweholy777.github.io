@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 213,
+   "video_count": 214,
    "passage_count": 848,
    "books": [
     {
@@ -1546,6 +1546,12 @@
        "passage": "路加福音 10：25~42",
        "date": "2017-02-24",
        "yt": "2-hQPfqEZeg"
+      },
+      {
+       "slug": "2017-02-25",
+       "passage": "路加福音 11：1~13",
+       "date": "2017-02-25",
+       "yt": "_0HGSU6g5Ps"
       }
      ]
     },
