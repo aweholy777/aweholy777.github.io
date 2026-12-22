@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 201,
+   "video_count": 202,
    "passage_count": 848,
    "books": [
     {
@@ -1450,6 +1450,12 @@
        "passage": "路加福音 8：1~15",
        "date": "2017-02-14",
        "yt": "61xhrSTHhoU"
+      },
+      {
+       "slug": "2022-01-28",
+       "passage": "路加福音 8：1~18",
+       "date": "2022-01-28",
+       "yt": "cm-xadigOmM"
       },
       {
        "slug": "2017-02-15",
