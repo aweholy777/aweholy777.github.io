@@ -34,7 +34,7 @@ REPO = HERE.parents[1]
 PIPELINE_DIR = REPO / "video-pipeline"
 sys.path.insert(0, str(PIPELINE_DIR))
 
-from v2_common import build_bible_queue, load_uploaded_v2  # noqa: E402
+from v2_common import build_article_passage_map, build_bible_queue, load_uploaded_v2  # noqa: E402
 
 DEFAULT_DEST = Path.home() / "qt_new_videos"
 SECRETS_DIR = Path.home() / ".cmtc-drive-secrets"
@@ -326,6 +326,15 @@ def main(argv: list[str] | None = None) -> int:
     if not queue:
         print(f"[warn] 讀不到聖經隊列：{REPO / 'content' / 'daily-qt'}")
         return 1
+
+    # _index.md 只列單一年份 slug，需補入同經文所有年份文章（例：2017 與 2022），否則 Drive 若用舊年份命名會漏抓
+    article_map = build_article_passage_map(REPO)
+    for entry in queue:
+        for md in article_map.get((entry.get("sub"), entry.get("compact_key"))) or []:
+            if md.stem not in entry["slugs"]:
+                entry["slugs"].append(md.stem)
+        if entry["slugs"]:
+            entry["latest_slug"] = max(entry["slugs"])
 
     uploaded = load_uploaded_v2(PIPELINE_DIR / "yt_uploaded_v2.csv")
     window, plan, local_ready = build_plan(
