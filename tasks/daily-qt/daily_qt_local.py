@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(r"D:\AI成品\qtproject")
+REPO = Path(__file__).resolve().parents[2]
 GH = r"C:\Program Files\GitHub CLI\gh.exe"
 GEN = REPO / "tasks" / "daily-qt" / "generate_today_qt.py"
 LOG_FILE = REPO / "tasks" / "daily-qt" / "daily-qt-task.log"

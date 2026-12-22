@@ -12,12 +12,13 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 
-REPO = Path(r"D:\AI成品\qtproject")
+REPO = Path(__file__).resolve().parents[2]
 GH_FULL = r"C:\Program Files\GitHub CLI\gh.exe"
 LOCAL_UPDATER = REPO / "tasks" / "daily-qt" / "daily_qt_local.py"
 LOG_FILE = REPO / "tasks" / "daily-qt" / "daily-qt-task.log"
@@ -108,8 +109,8 @@ def main(argv: list[str] | None = None) -> int:
         log(f"auto-heal 失敗（rc={r.returncode if r else -1}）")
         return 1
 
-    gh = GH_FULL if os.path.exists(GH_FULL) else "gh"
-    r = sh([gh, "run", "list", "--workflow", WORKFLOW, "--limit", "1", "--json", "conclusion,createdAt,url,databaseId"])
+    gh = GH_FULL if os.path.exists(GH_FULL) else shutil.which("gh")
+    r = sh([gh, "run", "list", "--workflow", WORKFLOW, "--limit", "1", "--json", "conclusion,createdAt,url,databaseId"]) if gh else None
     if r and r.returncode == 0:
         try:
             runs = json.loads(r.stdout or "[]")
