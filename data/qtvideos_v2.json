@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 218,
+   "video_count": 219,
    "passage_count": 848,
    "books": [
     {
@@ -1576,6 +1576,12 @@
        "passage": "路加福音 12：1~12",
        "date": "2017-03-01",
        "yt": "YXTHpYmIcns"
+      },
+      {
+       "slug": "2017-03-02",
+       "passage": "路加福音 12：13~21",
+       "date": "2017-03-02",
+       "yt": "gRmHxvivnYg"
       }
      ]
     },
