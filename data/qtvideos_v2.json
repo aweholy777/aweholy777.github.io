@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 215,
+   "video_count": 216,
    "passage_count": 848,
    "books": [
     {
@@ -1558,6 +1558,12 @@
        "passage": "路加福音 11：14~28",
        "date": "2017-02-26",
        "yt": "hnoh3eajghg"
+      },
+      {
+       "slug": "2017-02-27",
+       "passage": "路加福音 11：29~36",
+       "date": "2017-02-27",
+       "yt": "YGzLw-LQCaU"
       }
      ]
     },
