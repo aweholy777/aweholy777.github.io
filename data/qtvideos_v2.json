@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 208,
+   "video_count": 209,
    "passage_count": 848,
    "books": [
     {
@@ -1516,6 +1516,12 @@
        "passage": "路加福音 9：37~50",
        "date": "2022-02-03",
        "yt": "vGzN4ig77Z0"
+      },
+      {
+       "slug": "2017-02-21",
+       "passage": "路加福音 9：46~62",
+       "date": "2017-02-21",
+       "yt": "jhv7Ou-oqxQ"
       }
      ]
     },
