@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 239,
+   "video_count": 240,
    "passage_count": 848,
    "books": [
     {
@@ -1702,6 +1702,12 @@
        "passage": "路加福音 17：22~37",
        "date": "2017-03-18",
        "yt": "HYXiNRLsJ9c"
+      },
+      {
+       "slug": "2017-03-19",
+       "passage": "路加福音 18：1~8",
+       "date": "2017-03-19",
+       "yt": "Z8N-eciz9TI"
       }
      ]
     },
