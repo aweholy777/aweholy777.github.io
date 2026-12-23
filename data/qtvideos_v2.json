@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 240,
+   "video_count": 241,
    "passage_count": 848,
    "books": [
     {
@@ -1708,6 +1708,12 @@
        "passage": "路加福音 18：1~8",
        "date": "2017-03-19",
        "yt": "Z8N-eciz9TI"
+      },
+      {
+       "slug": "2017-03-20",
+       "passage": "路加福音 18：9~17",
+       "date": "2017-03-20",
+       "yt": "r7Wyw6TQ2ZA"
       }
      ]
     },
