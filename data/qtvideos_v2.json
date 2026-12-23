@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 232,
+   "video_count": 233,
    "passage_count": 848,
    "books": [
     {
@@ -1660,6 +1660,12 @@
        "passage": "路加福音 16：1~18",
        "date": "2022-02-25",
        "yt": "zTWVBGdrrts"
+      },
+      {
+       "slug": "2017-03-15",
+       "passage": "路加福音 16：14~31",
+       "date": "2017-03-15",
+       "yt": "3JQQe2fkvcc"
       }
      ]
     },
