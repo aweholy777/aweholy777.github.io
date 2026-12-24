@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 250,
+   "video_count": 251,
    "passage_count": 848,
    "books": [
     {
@@ -1768,6 +1768,12 @@
        "passage": "路加福音 20：9~19",
        "date": "2022-03-10",
        "yt": "igpvdEzB9Q0"
+      },
+      {
+       "slug": "2017-03-29",
+       "passage": "路加福音 20：19~26",
+       "date": "2017-03-29",
+       "yt": "XReCF20IQXg"
       }
      ]
     },
