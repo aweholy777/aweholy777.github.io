@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 264,
+   "video_count": 265,
    "passage_count": 848,
    "books": [
     {
@@ -1852,6 +1852,12 @@
        "passage": "路加福音 22：39~53",
        "date": "2019-04-17",
        "yt": "yvgX2H8ZdrE"
+      },
+      {
+       "slug": "2017-04-09",
+       "passage": "路加福音 22：54~62",
+       "date": "2017-04-09",
+       "yt": "_xnfPWzljiw"
       }
      ]
     },
