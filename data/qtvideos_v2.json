@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 259,
+   "video_count": 260,
    "passage_count": 848,
    "books": [
     {
@@ -1822,6 +1822,12 @@
        "passage": "路加福音 21：25~38",
        "date": "2022-03-16",
        "yt": "NtsaoDx4ziQ"
+      },
+      {
+       "slug": "2017-04-04",
+       "passage": "路加福音 21：29~38",
+       "date": "2017-04-04",
+       "yt": "i2bEgsgmIoE"
       }
      ]
     },
