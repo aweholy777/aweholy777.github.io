@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 254,
+   "video_count": 255,
    "passage_count": 848,
    "books": [
     {
@@ -1792,6 +1792,12 @@
        "passage": "路加福音 20：41~47",
        "date": "2017-03-31",
        "yt": "FaOoCgY_Has"
+      },
+      {
+       "slug": "2017-04-01",
+       "passage": "路加福音 21：1~9",
+       "date": "2017-04-01",
+       "yt": "sLQhDYprqe4"
       }
      ]
     },
