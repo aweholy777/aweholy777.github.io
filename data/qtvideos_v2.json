@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 246,
+   "video_count": 247,
    "passage_count": 848,
    "books": [
     {
@@ -1744,6 +1744,12 @@
        "passage": "路加福音 19：28~40",
        "date": "2017-03-25",
        "yt": "tgyC2lpcy5E"
+      },
+      {
+       "slug": "2017-03-26",
+       "passage": "路加福音 19：41~48",
+       "date": "2017-03-26",
+       "yt": "IYPjYc4UX-8"
       }
      ]
     },
