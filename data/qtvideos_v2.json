@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 256,
+   "video_count": 257,
    "passage_count": 848,
    "books": [
     {
@@ -1804,6 +1804,12 @@
        "passage": "路加福音 21：10~19",
        "date": "2017-04-02",
        "yt": "dvf7UurbImQ"
+      },
+      {
+       "slug": "2022-03-15",
+       "passage": "路加福音 21：10~24",
+       "date": "2022-03-15",
+       "yt": "FSkIM_vcGho"
       }
      ]
     },
