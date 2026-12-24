@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 263,
+   "video_count": 264,
    "passage_count": 848,
    "books": [
     {
@@ -1846,6 +1846,12 @@
        "passage": "路加福音 22：24~38",
        "date": "2017-04-07",
        "yt": "Sr_7VgFmTrQ"
+      },
+      {
+       "slug": "2019-04-17",
+       "passage": "路加福音 22：39~53",
+       "date": "2019-04-17",
+       "yt": "yvgX2H8ZdrE"
       }
      ]
     },
