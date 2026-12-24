@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 267,
+   "video_count": 268,
    "passage_count": 848,
    "books": [
     {
@@ -1870,6 +1870,12 @@
        "passage": "路加福音 23：1~12",
        "date": "2017-04-11",
        "yt": "13JiFZIXxok"
+      },
+      {
+       "slug": "2017-04-12",
+       "passage": "路加福音 23：13~25",
+       "date": "2017-04-12",
+       "yt": "8jXco1KY5GI"
       }
      ]
     },
