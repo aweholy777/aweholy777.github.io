@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 277,
+   "video_count": 278,
    "passage_count": 848,
    "books": [
     {
@@ -1937,7 +1937,14 @@
      "name": "約翰福音",
      "total": 104,
      "passages": 104,
-     "videos": []
+     "videos": [
+      {
+       "slug": "2025-01-01",
+       "passage": "約翰福音 1：1~8",
+       "date": "2025-01-01",
+       "yt": "fDSJdpGfi7o"
+      }
+     ]
     },
     {
      "name": "使徒行傳",
