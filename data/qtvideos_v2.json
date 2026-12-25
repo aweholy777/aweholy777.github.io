@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 272,
+   "video_count": 273,
    "passage_count": 848,
    "books": [
     {
@@ -1900,6 +1900,12 @@
        "passage": "路加福音 24：1~12",
        "date": "2020-04-12",
        "yt": "M28U2o9PCVg"
+      },
+      {
+       "slug": "2017-04-17",
+       "passage": "路加福音 24：13~27",
+       "date": "2017-04-17",
+       "yt": "KjW8ERArdj0"
       }
      ]
     },
