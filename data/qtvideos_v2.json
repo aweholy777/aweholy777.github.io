@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 291,
+   "video_count": 292,
    "passage_count": 848,
    "books": [
     {
@@ -2021,6 +2021,12 @@
        "passage": "約翰福音 3：10~21",
        "date": "2025-01-09",
        "yt": "pQ3BLJut5TQ"
+      },
+      {
+       "slug": "2020-01-10",
+       "passage": "約翰福音 3：22~36",
+       "date": "2020-01-10",
+       "yt": "QMbAJhUddB0"
       }
      ]
     },
