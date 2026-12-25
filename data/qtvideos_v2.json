@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 288,
+   "video_count": 289,
    "passage_count": 848,
    "books": [
     {
@@ -2003,6 +2003,12 @@
        "passage": "約翰福音 3：1~8",
        "date": "2020-01-08",
        "yt": "o_za16n2-C8"
+      },
+      {
+       "slug": "2025-01-08",
+       "passage": "約翰福音 3：1~9",
+       "date": "2025-01-08",
+       "yt": "5lXBVK5uly0"
       }
      ]
     },
