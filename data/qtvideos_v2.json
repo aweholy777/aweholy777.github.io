@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 279,
+   "video_count": 280,
    "passage_count": 848,
    "books": [
     {
@@ -1949,6 +1949,12 @@
        "passage": "約翰福音 1：1~13",
        "date": "2020-01-01",
        "yt": "dwD7-xoB_FA"
+      },
+      {
+       "slug": "2016-12-24",
+       "passage": "約翰福音 1：1～14",
+       "date": "2016-12-24",
+       "yt": "FHDs2xDPV54"
       }
      ]
     },
