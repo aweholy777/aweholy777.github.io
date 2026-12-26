@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 310,
+   "video_count": 311,
    "passage_count": 848,
    "books": [
     {
@@ -2135,6 +2135,12 @@
        "passage": "約翰福音 6：30~40",
        "date": "2020-01-23",
        "yt": "a9JWCFA5Qls"
+      },
+      {
+       "slug": "2020-01-24",
+       "passage": "約翰福音 6：41~51",
+       "date": "2020-01-24",
+       "yt": "W7hh6AJdLgw"
       }
      ]
     },
