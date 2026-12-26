@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 305,
+   "video_count": 306,
    "passage_count": 848,
    "books": [
     {
@@ -2105,6 +2105,12 @@
        "passage": "約翰福音 6：1~15",
        "date": "2020-01-20",
        "yt": "LCvDZBy4uLE"
+      },
+      {
+       "slug": "2025-01-19",
+       "passage": "約翰福音 6：1~21",
+       "date": "2025-01-19",
+       "yt": "HQ4vXgiXdH8"
       }
      ]
     },
