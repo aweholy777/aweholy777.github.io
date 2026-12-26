@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 300,
+   "video_count": 301,
    "passage_count": 848,
    "books": [
     {
@@ -2075,6 +2075,12 @@
        "passage": "約翰福音 5：19~29",
        "date": "2020-01-17",
        "yt": "kYG5txLla8A"
+      },
+      {
+       "slug": "2025-01-17",
+       "passage": "約翰福音 5：30~38",
+       "date": "2025-01-17",
+       "yt": "GZnQkM57Ziw"
       }
      ]
     },
