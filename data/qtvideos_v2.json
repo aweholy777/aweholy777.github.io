@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 307,
+   "video_count": 308,
    "passage_count": 848,
    "books": [
     {
@@ -2117,6 +2117,12 @@
        "passage": "約翰福音 6：16~21",
        "date": "2020-01-21",
        "yt": "bUWW8AmR_hA"
+      },
+      {
+       "slug": "2020-01-22",
+       "passage": "約翰福音 6：22~29",
+       "date": "2020-01-22",
+       "yt": "nQSK9H2rV08"
       }
      ]
     },
