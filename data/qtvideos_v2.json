@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 296,
+   "video_count": 297,
    "passage_count": 848,
    "books": [
     {
@@ -2051,6 +2051,12 @@
        "passage": "約翰福音 4：43~54",
        "date": "2020-01-14",
        "yt": "7Lg5arq4dPc"
+      },
+      {
+       "slug": "2020-01-15",
+       "passage": "約翰福音 5：1~9",
+       "date": "2020-01-15",
+       "yt": "sD-Q4muLWsg"
       }
      ]
     },
