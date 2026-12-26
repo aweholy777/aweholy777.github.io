@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 293,
+   "video_count": 294,
    "passage_count": 848,
    "books": [
     {
@@ -2033,6 +2033,12 @@
        "passage": "約翰福音 4：1~14",
        "date": "2020-01-11",
        "yt": "2wQwSaWZOAo"
+      },
+      {
+       "slug": "2020-01-12",
+       "passage": "約翰福音 4：15~26",
+       "date": "2020-01-12",
+       "yt": "GxZnllf13sQ"
       }
      ]
     },
