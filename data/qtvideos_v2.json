@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 322,
+   "video_count": 323,
    "passage_count": 848,
    "books": [
     {
@@ -2207,6 +2207,12 @@
        "passage": "約翰福音 8：21~30",
        "date": "2025-01-29",
        "yt": "5gah39fwzds"
+      },
+      {
+       "slug": "2025-01-30",
+       "passage": "約翰福音 8：31~47",
+       "date": "2025-01-30",
+       "yt": "wUy9TDL5YgI"
       }
      ]
     },
