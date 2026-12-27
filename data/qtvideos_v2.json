@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 325,
+   "video_count": 326,
    "passage_count": 848,
    "books": [
     {
@@ -2225,6 +2225,12 @@
        "passage": "約翰福音 9：1~12",
        "date": "2025-02-01",
        "yt": "KK8gbL8ru-8"
+      },
+      {
+       "slug": "2025-02-02",
+       "passage": "約翰福音 9：13~34",
+       "date": "2025-02-02",
+       "yt": "knNL42BoibQ"
       }
      ]
     },
