@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 317,
+   "video_count": 318,
    "passage_count": 848,
    "books": [
     {
@@ -2177,6 +2177,12 @@
        "passage": "約翰福音 7：25~36",
        "date": "2020-01-29",
        "yt": "38zcMp0U0Gs"
+      },
+      {
+       "slug": "2020-01-30",
+       "passage": "約翰福音 7：37~52",
+       "date": "2020-01-30",
+       "yt": "Wmnoo1xMgr0"
       }
      ]
     },
