@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 316,
+   "video_count": 317,
    "passage_count": 848,
    "books": [
     {
@@ -2171,6 +2171,12 @@
        "passage": "約翰福音 7：14~24",
        "date": "2025-01-24",
        "yt": "OVmKAMhnBn0"
+      },
+      {
+       "slug": "2020-01-29",
+       "passage": "約翰福音 7：25~36",
+       "date": "2020-01-29",
+       "yt": "38zcMp0U0Gs"
       }
      ]
     },
