@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 324,
+   "video_count": 325,
    "passage_count": 848,
    "books": [
     {
@@ -2219,6 +2219,12 @@
        "passage": "約翰福音 8：48~59",
        "date": "2025-01-31",
        "yt": "7Yaf2-0Ieo4"
+      },
+      {
+       "slug": "2025-02-01",
+       "passage": "約翰福音 9：1~12",
+       "date": "2025-02-01",
+       "yt": "KK8gbL8ru-8"
       }
      ]
     },
