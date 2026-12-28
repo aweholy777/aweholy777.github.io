@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 333,
+   "video_count": 334,
    "passage_count": 848,
    "books": [
     {
@@ -2273,6 +2273,12 @@
        "passage": "約翰福音 10：32~42",
        "date": "2025-02-07",
        "yt": "Q5to-Tn7Jto"
+      },
+      {
+       "slug": "2025-02-08",
+       "passage": "約翰福音 11：1~16",
+       "date": "2025-02-08",
+       "yt": "U9VbikEHDUo"
       }
      ]
     },
