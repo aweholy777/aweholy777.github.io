@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 335,
+   "video_count": 336,
    "passage_count": 848,
    "books": [
     {
@@ -2285,6 +2285,12 @@
        "passage": "約翰福音 11：17~35",
        "date": "2025-02-09",
        "yt": "L-hCL7CbvSU"
+      },
+      {
+       "slug": "2020-02-13",
+       "passage": "約翰福音 11：17~ 37",
+       "date": "2020-02-13",
+       "yt": "Mr_T9S_ANBc"
       }
      ]
     },
