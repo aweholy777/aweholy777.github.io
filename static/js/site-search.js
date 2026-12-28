@@ -40,12 +40,21 @@
     return out;
   }
 
+  // 「每日QT」包含舊約QT、新約QT、當日QT，以及每日QT 區的其他頁面
+  const DAILY_QT_SECTIONS = ["舊約QT", "新約QT", "當日QT", "每日QT"];
+
   function shardsForSection(section) {
-    if (!section) return shards;
+    if (!section || section === "每日QT") return shards;
     if (section === "舊約QT" || section === "新約QT") {
       return shards.filter((s) => s.section === section);
     }
     return shards.filter((s) => !s.section);
+  }
+
+  function inSection(item, section) {
+    if (!section) return true;
+    if (section === "每日QT") return DAILY_QT_SECTIONS.includes(item.section);
+    return item.section === section;
   }
 
   function ensureShardsLoaded(section) {
@@ -133,7 +142,7 @@
     }
 
     const matches = index
-      .filter((item) => !section || item.section === section)
+      .filter((item) => inSection(item, section))
       .map((item) => ({ item, score: scoreItem(item, terms) }))
       .filter((entry) => entry.score > 0)
       .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title, "zh-Hant"))

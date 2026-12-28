@@ -1,0 +1,35 @@
+{{/* layouts/_default/life-stories.html
+     生活故事列表頁：_index.md 原本是空檔，選單點進來看不到任何文章。
+     由 content/testimonies/life-stories/_index.md 的 layout: life-stories 指定使用
+     （巢狀區段不會自動套用 layouts/life-stories/list.html）。
+     自動列出本區所有文章（標題以日期開頭的排在前面並由新到舊，其餘依標題排序）。
+     注意：sort 不能用管線寫法（管線值會變成最後一個參數，導致 can't sort string）。 */}}
+{{ define "main" }}
+<main class="main list" role="main">
+  <header class="main__header">
+    <h1 class="main__title">{{ .Title | default "生活故事" }}</h1>
+  </header>
+  <div class="content main__content clearfix">
+    {{- with .Content }}{{ . }}{{ end }}
+    {{- $dated := slice }}
+    {{- $named := slice }}
+    {{- range .RegularPages }}
+      {{- if findRE "^[0-9]{4}" .Title }}
+        {{- $dated = $dated | append . }}
+      {{- else }}
+        {{- $named = $named | append . }}
+      {{- end }}
+    {{- end }}
+    <p class="life-stories__count">共 {{ len .RegularPages }} 篇，點選標題即可閱讀。</p>
+    <ul class="life-stories__list">
+      {{- range (sort $dated "Title" "desc") }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+      {{- range (sort $named "Title" "asc") }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+    <p><a href="{{ "/testimonies/" | relURL }}">← 回雲彩見證</a></p>
+  </div>
+</main>
+{{ end }}

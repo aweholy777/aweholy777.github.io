@@ -11,12 +11,12 @@ const CORS = {
   "access-control-allow-headers": "content-type",
 };
 
-function json(payload, status = 200) {
+function json(payload, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
+      "cache-control": cacheControl,
       ...CORS,
     },
   });
@@ -26,12 +26,19 @@ export function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS });
 }
 
+const UPSTREAM_TIMEOUT_MS = 6000;
+
+// 上游沒有回應時最多等 6 秒就放棄，改走下一個來源，避免整支 API 卡住
+function fetchWithTimeout(url, options = {}) {
+  return fetch(url, { ...options, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+}
+
 function taipeiToday() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 async function fromDuranno() {
-  const r = await fetch(DURANNO, { headers: { "user-agent": UA } });
+  const r = await fetchWithTimeout(DURANNO, { headers: { "user-agent": UA } });
   if (!r.ok) return null;
   const html = await r.text();
   const m = html.match(/<div class="range">\s*([^<]+?)\s*<\/div>/);
@@ -39,7 +46,7 @@ async function fromDuranno() {
 }
 
 async function fromCgn(date) {
-  const r = await fetch(CGN_RSS, { headers: { "user-agent": UA } });
+  const r = await fetchWithTimeout(CGN_RSS, { headers: { "user-agent": UA } });
   if (!r.ok) return null;
   const xml = await r.text();
   const ymd = date.replace(/-/g, "");
@@ -65,7 +72,7 @@ export async function onRequestGet(context) {
   if (date === today) {
     try {
       const ref = await fromDuranno();
-      if (ref) return json({ status: "success", reference: ref, source: "duranno", date });
+      if (ref) return json({ status: "success", reference: ref, source: "duranno", date }, 200, "public, max-age=600");
     } catch (e) { /* 維護中或憑證問題，往下備援 */ }
   }
   try {
@@ -77,7 +84,7 @@ export async function onRequestGet(context) {
         videoTitle: hit.videoTitle,
         source: "cgn-youtube",
         date,
-      });
+      }, 200, "public, max-age=600");
     }
   } catch (e) { /* 繼續 */ }
   const hint = date === today

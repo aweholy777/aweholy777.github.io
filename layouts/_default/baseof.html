@@ -22,13 +22,7 @@
         {{ template "_internal/twitter_cards.html" . }}
     {{- end }}
 
-    {{- $googleFontsLink := .Site.Params.googleFontsLink | default "https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700" }}
-    {{- if hasPrefix $googleFontsLink "https://fonts.googleapis.com/" }}
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link rel="stylesheet" {{ printf `href="%s"` $googleFontsLink | safeHTMLAttr }}>
-    {{- end }}
+    {{/* Google Fonts Open Sans 已移除：中文實際使用 custom.css 指定的系統字型，這支外部字型只影響英數字 */}}
 
     {{/* Process main style.css, allowing Hugo templating inside it */}}
     {{ $style := resources.Get "css/style.css" | resources.ExecuteAsTemplate "css/style.css" . -}}
@@ -91,7 +85,7 @@
     </div>
 
 {{/* Load menu script using defer for better performance and execution order */}}
-<script defer src="{{ "js/menu.js" | relURL }}"></script>
+<script defer src="{{ "js/menu.js" | relURL }}?v={{ printf "%.8s" (readFile "static/js/menu.js" | md5) }}"></script>
 
 {{/* Load custom JS files specified in config */}}
 {{ range .Site.Params.customJS -}}

@@ -1,7 +1,7 @@
 # AGENTS.md — 接手這個專案的唯一權威文件
 
 > **寫給任何 AI 代理（Claude Code／Codex／Gemini CLI／Antigravity／opencode／pi／Cursor／ZCode）看的。**
-> 最後更新：2026-12-02（影片全部傳完、GitHub 歷史金鑰已清除並強制推送、客服工單已開；狀態同步見 §3、§11、§14。先前 2026-11-27 完整改寫：完整目錄樹、本機才有的檔案、所有排程總表、影片管線、帳號與服務、新機清單）。
+> 最後更新：2026-12-28（同步 2026-12-22 起的 RackNerd VPS 排程；先前最後更新：2026-12-02（影片全部傳完、GitHub 歷史金鑰已清除並強制推送、客服工單已開；狀態同步見 §3、§11、§14。先前 2026-11-27 完整改寫：完整目錄樹、本機才有的檔案、所有排程總表、影片管線、帳號與服務、新機清單。）
 > **本檔是唯一權威文件。** 舊的交接文件（`HANDOFF.md`、`AI_HANDOVER.md`、`新機接手說明.md`、`遷移到Cloudflare指南.md`）已於 2026-11-27 刪除，只存在於 git 歷史；裡面寫的「GitHub Pages 部署」「Vercel 代理」「3060 軍師／5090 執行雙機」「Windows 上傳器」全部**作廢**，不可再依其操作。
 > 若在 Windows 主機上從 `D:\AI成品` 總目錄出發，請一併遵守 `D:\AI成品\AGENTS.md`（本資料夾內另有 gitignored 的本機 `進度.md`、`經驗.md`、`CLAUDE.local.md` 可讀寫）。
 
@@ -14,7 +14,7 @@
 **PowerShell（Windows 主機 `D:\AI成品\qtproject`）：**
 ```powershell
 cd D:\AI成品\qtproject
-git pull --rebase --autostash origin main   # Mac 每小時 :05 會 push，沒先 pull 必撞
+git pull --rebase --autostash origin main   # VPS 每小時 :05 會 push 新版影片更新，沒先 pull 必撞
 gh auth switch --user aweholy777             # push 前必切帳號（避開 galilee7989）
 .\hugo.exe --minify --buildFuture            # 必須用根目錄釘死 0.144.2 的 hugo.exe
 ```
@@ -120,7 +120,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 │
 ├─ data/ ……………………… Hugo 資料檔
 │  ├─ books.json ……………… 書卷分類與簡稱（索引頁「書卷目錄」用）
-│  └─ qtvideos.json …………… QT 影音庫資料（Mac 每小時上傳後更新）
+│  └─ qtvideos.json …………… 舊版 QT 影音庫資料（舊版影片已於 2026-12-02 全部上傳完成）
 │
 ├─ functions/api/ ………… Cloudflare Pages Functions（只在 Cloudflare 上生效）
 │  └─ daily-reference.js、verses.js、archive-sections.js
@@ -170,10 +170,10 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | `functions/api/*.js` | Cloudflare Pages Functions 3 支 API | 可，**只在 CF 生效（本機預覽會 404）** |
 | `tasks/daily-qt/generate_today_qt.py` | 當日QT 產生器（與網頁邏輯對齊） | 核心，改前先讀並 `--dry-run` 測試 |
 | `tasks/daily-qt/build_archive_index.py` | 重建 `archive-index.json`（含書卷別名正規化） | 新增 QT 文章後必跑一次 |
-| `tasks/daily-qt/daily_qt_local.py`、`check_daily_qt.py` | 本機 Hermes cron 執行的兩支腳本（00:05 產生並 push／07:30 檢查線上），repo 內這兩份是版本控管的正本 | 可；改完要同步到 `%LOCALAPPDATA%\Hermes\scripts\`（cron 實際執行的是那裡的副本） |
+| `tasks/daily-qt/daily_qt_local.py`、`check_daily_qt.py` | 每日當日QT 產生與線上檢查腳本，2026-12-22 起由 RackNerd VPS 的 systemd timer 直接執行 repo 內這兩份正本 | 可；Windows 與 Hermes 的舊排程已停用 |
 | `tasks/daily-qt/sort-daily-qt-indexes.js` | 重建 `otqt/ntqt/_index.md` 的書卷排序：`node tasks/daily-qt/sort-daily-qt-indexes.js` | 不可放回 `content/`（會被 Hugo 發布成公開檔） |
 | `tasks/purge-history/` | 清除 git 歷史裡外洩金鑰的工具 `rewrite_history.py` 與計畫書 `plan.md` | **已於 2026-12-02 執行完畢（`--push`），不要再重跑**；保留作為紀錄與未來同類事件的參考 |
-| `tasks/mac-handover/upload_mac.sh` | Mac 每小時執行的上傳腳本 | 改時務必保留開頭的「收工保險」；macOS `/bin/bash` 3.2，變數一律寫 `${VAR}` |
+| `tasks/mac-handover/upload_mac.sh` | 舊版 Mac 上傳腳本（已停用，歷史） | 改時務必保留開頭的「收工保險」；macOS `/bin/bash` 3.2，變數一律寫 `${VAR}` |
 | `data/qtvideos.json` | QT 影音庫資料（Mac 上傳後自動更新） | Mac 會更新，衝突時 pull |
 | `video-pipeline/yt_uploaded.csv` | YouTube 上傳唯一權威紀錄 | 勿隨手編輯 |
 | `static/robots.txt` | 搜尋爬蟲規則（`Sitemap: https://cmtc.tw/sitemap.xml`） | 可 |
@@ -198,7 +198,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 | `進度.md`、`經驗.md` | — | 本機工作筆記（跨 AI 共用） | 從舊機複製 |
 | `CLAUDE.local.md` | — | 本機專屬事項（Claude Code 會讀；與本檔衝突時以本檔為準） | 從舊機複製 |
 | `5090-每日備忘.md` | — | 舊節點備忘，已無用途（本人選擇保留） | 不需要 |
-| `%LOCALAPPDATA%\Hermes\scripts\daily_qt_local.py`、`check_daily_qt.py` | — | Hermes 排程實際執行的副本（與 repo 正本相同） | 新機要重設 Hermes 排程並放腳本（§11） |
+| `%LOCALAPPDATA%\Hermes\scripts\daily_qt_local.py`、`check_daily_qt.py` | — | 舊 Hermes 排程的副本（Hermes 已停用，不再使用） | 不需要 |
 
 ### 2.4 文件導覽（哪份現行、哪份歷史）
 
@@ -225,15 +225,16 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 
 | 角色 | 位置 | 負責項目 |
 |---|---|---|
-| **Windows 主機**（本機） | `D:\AI成品\qtproject` | 網站維護、建置驗證、每日 QT 自動產生與補產；存放影片成品（`video-output/`，81 GB） |
-| **Mac mini** | `192.168.68.231`，`/Users/haoguozi/qtproject` | **只負責** YouTube 滴傳：舊版 `com.cmtc.qtupload` 已結案停用；新版 v2（`upload_mac_v2.sh`／`com.cmtc.qtupload.v2`）待新約產完後啟用 |
+| **Windows 主機**（本機） | `D:\AI成品\qtproject` | 網站維護與本機建置驗證；每日 QT 與新版影片上傳排程已於 2026-12-22 移到 VPS |
+| **Mac mini** | `192.168.68.231`，`/Users/haoguozi/qtproject` | **只負責** YouTube 滴傳：舊版 `com.cmtc.qtupload` 已結案停用；新版 v2 已於 2026-12-22 停用並交接給 VPS |
+| **RackNerd VPS** | `/opt/qtproject` | 每日當日QT 產生（00:02）與檢查（07:30）、新版 v2 影片每小時 :05 從 Google Drive 取片上傳 YouTube、嵌入文章並 push |
 | **Cloudflare Pages** | 專案 `cmtc` | 建置與上線、執行 `functions/api/*.js` |
 
 - **YouTube 上傳進度**：**已全部完成（2026-12-02）**：舊約 `1,861/1,861`、新約 `848/848`，合計 2,709 支；最後一班 2026-12-02 12:06，其後腳本自動退休。
 - **Mac 的上傳腳本已內建「收工保險」（`4b9a7041`）**：`tasks/mac-handover/upload_mac.sh` 開頭會檢查本機 `data/qtvideos.json`，新舊約全數上傳（且日期 ≥ 2026-12-01）後直接 `exit 0`，不再 pull／push。**改這支腳本時務必保留這段**，否則歷史改寫後 Mac 會用舊歷史做 rebase、把舊紀錄接回去。影片已全部傳完；Mac 的 `com.cmtc.qtupload` 已於 2026-12-03 由本人在 Mac 執行 `launchctl bootout`＋`launchctl disable` 永久停用。
 - **GitHub 歷史金鑰清除已完成（2026-12-02）**：依使用者指示提早執行 `rewrite_history.py --push`（原本的 ZCode 排程已刪除）。改寫前 tip `94b9b10df8` → 改寫後 `df855bcfe5`；驗證通過（HEAD tree 不變、掃描 34,327 個文字版本金鑰 0 筆、Cloudflare Pages `success`）。**2026-05-17 之後所有 commit 的 SHA 都已改變**，舊文件引用的 SHA 會失效。備份 bundle 在 `video-output/history-backup-20261202.bundle`。後續：GitHub Support 工單 **#5089076**（2026-12-02 開立，含 PR 數 0、first-changed-commits `b6c3de14…`／`f14186a8…`）請 GitHub 清快取與 GC，回覆會寄到 `aweholy@gmail.com`，等回覆即結案；Mac 端已於 2026-12-03 由本人同步（`git reset --hard origin/main`，HEAD `fa5e1645`）並 `bootout`＋`disable` 停用排程。**不要再重跑 `rewrite_history.py`。**
 - **不可在 Mac mini 生成影片**（ComfyUI＋CUDA 只在 Windows 的 5090 節點；且影片已全部生成完畢）。
-- **只有 Mac 可以上傳**。Windows 上傳器 `QT-Upload-5090` 已於 2026-09-25 停用、腳本已於 2026-11-27 刪除；兩台同時上傳會重複。
+- **2026-12-22 起新版 v2 影片由 RackNerd VPS 上傳**，Mac mini 的上傳排程已停用。舊規則：Windows 上傳器 `QT-Upload-5090` 已於 2026-09-25 停用、腳本已於 2026-11-27 刪除；兩台同時上傳會重複。
 - Mac mini 2026-12-13 IP 為 `192.168.68.231`（Port 22 / 445 皆通；Windows 本機 IP 為 `192.168.68.230`，已於 `C:\區網共用\mac-connect.sh` 更新）。新版 v2 操作詳見 `tasks/mac-handover/README_v2.md`。
 - Mac 端腳本細節與回滾步驟見 `tasks/mac-handover/README.md`（macOS `/bin/bash` 3.2 變數一律寫 `${VAR}`）。
 
@@ -241,7 +242,7 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 
 ## 4. 十條鐵則（違反就很難救）
 
-1. **改動前先 `git pull --rebase --autostash origin main`**（Mac 每小時 :05 會 push）。順序很重要：**先 pull → 再改檔 → 最後才 `git add`**。已經 `git add`（暫存）之後才 pull，`--autostash` 會把暫存狀態解開，接著 `git commit` 只會收到一部分檔案（2026-11-27 的 `70edb8d6` 就是這樣只收到新增檔）。若已經暫存了，就先 commit，再 `git pull --rebase`，再 push。
+1. **改動前先 `git pull --rebase --autostash origin main`**（RackNerd VPS 每小時 :05 會 push 新版影片更新）。順序很重要：**先 pull → 再改檔 → 最後才 `git add`**。已經 `git add`（暫存）之後才 pull，`--autostash` 會把暫存狀態解開，接著 `git commit` 只會收到一部分檔案（2026-11-27 的 `70edb8d6` 就是這樣只收到新增檔）。若已經暫存了，就先 commit，再 `git pull --rebase`，再 push。
 2. **push 前先 `gh auth switch --user aweholy777`**（避開另一個帳號 `galilee7989`）。
 3. **禁用 `git add -A`**，只 `git add` 這次明確改動的檔案（避免誤收 Mac 更新或私密本機檔）。
 4. **改完網站必跑 `.\hugo.exe --minify --buildFuture`**（0 錯誤才算通過）。
@@ -270,11 +271,11 @@ D:\AI成品\qtproject\                          ← 專案根目錄（版控 4,2
 
 | 排程 | 時間（台北） | 用途 |
 |---|---|---|
-| Windows 工作排程 `CMTC-DailyQT-Update` → `.venv\Scripts\pythonw.exe daily_qt_local.py` | **00:05**（含錯過開機自動補跑） | 本機 `.venv` 直跑產生＋push；失敗時自動呼叫 `omp`（`magpie/group/free-all`）補救 |
+| VPS systemd `qt-daily-qt-update.timer` → `tasks/daily-qt/daily_qt_local.py` | **00:02** | 在 `/opt/qtproject` pull → 產生當日QT → commit → push；與 v2 上傳共用 `flock /var/lock/qtproject-git.lock` |
 | GitHub Actions `.github/workflows/daily-qt.yml` | `5 16 * * *` / `30 20 * * *` | 雙層備援（⚠️ GitHub schedule 實測常延遲 3.5～6.5 小時） |
-| Windows 工作排程 `CMTC-DailyQT-Check` → `.venv\Scripts\pythonw.exe check_daily_qt.py --auto-heal` | **07:30** | 檢查線上 `/today-qt/` 是否已更新，未更新時自動觸發 `daily_qt_local.py` 補救 |
+| VPS systemd `qt-daily-qt-check.timer` → `tasks/daily-qt/check_daily_qt.py --auto-heal` | **07:30** | 檢查線上 `/today-qt/` 是否已更新，未更新時自動觸發 `daily_qt_local.py` 補救 |
 
-> 兩支腳本皆直接執行 repo 內的 `tasks/daily-qt/` 正本（使用專案 `.venv`，紀錄寫入 gitignored 的 `tasks/daily-qt/daily-qt-task.log`）；原 Hermes cron（`7713df5c5e26`、`72e54234771a`）已於 2026-12-13 停用。
+> 2026-12-22 起兩支腳本改由 RackNerd VPS 執行 repo 內的 `tasks/daily-qt/` 正本。Windows 工作排程 `CMTC-DailyQT-Update`、`CMTC-DailyQT-Check` 已停用（Disabled），更早的 Hermes cron 也已於 2026-12-13 停用；Windows 與 Mac 都不要再啟用。
 
 ### 手動補產指令
 ```powershell
@@ -363,9 +364,10 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 
 | # | 排程 | 在哪裡設定 | 時間（台北） | 做什麼 | 狀態／停用方式 |
 |---|---|---|---|---|---|
-| 1 | 當日QT 本機更新 | Windows 工作排程 `CMTC-DailyQT-Update`（`.venv\Scripts\pythonw.exe tasks\daily-qt\daily_qt_local.py`） | 每天 **00:05**（錯過自動補跑） | `.venv` 直跑 pull → 產生當日QT → commit → push；失敗才呼叫 `omp`（`magpie/group/free-all`）補救 | 啟用中（log：`tasks/daily-qt/daily-qt-task.log`） |
+| 1 | 當日QT 每日更新 | RackNerd VPS systemd `qt-daily-qt-update.timer`（`tasks/daily-qt/daily_qt_local.py`） | 每天 **00:02** | pull → 產生當日QT → commit → push | 啟用中（2026-12-22 起；原 Windows 工作排程 `CMTC-DailyQT-Update` 已停用） |
 | 2 | 當日QT 備援 | GitHub Actions `.github/workflows/daily-qt.yml` | 00:05 與 04:30 觸發（常延遲 3.5～6.5 小時） | 同上；內容沒變就跳過 commit | 啟用中。停用該 workflow |
-| 3 | 當日QT 檢查＋自癒 | Windows 工作排程 `CMTC-DailyQT-Check`（`.venv\Scripts\pythonw.exe tasks\daily-qt\check_daily_qt.py --auto-heal`） | 每天 **07:30**（錯過自動補跑） | 檢查線上 `/today-qt/` 是否為今天；沒更新時自動呼叫 `daily_qt_local.py` 補救 | 啟用中 |
+| 3 | 當日QT 檢查＋自癒 | RackNerd VPS systemd `qt-daily-qt-check.timer`（`tasks/daily-qt/check_daily_qt.py --auto-heal`） | 每天 **07:30** | 檢查線上 `/today-qt/` 是否為今天；沒更新時自動呼叫 `daily_qt_local.py` 補救 | 啟用中（2026-12-22 起；原 Windows 工作排程 `CMTC-DailyQT-Check` 已停用） |
+| 4a | 新版 v2 影片上傳 | RackNerd VPS systemd `qt-main-v2-upload.timer`（`tasks/mac-handover/upload_mac_v2.sh`＋`pull_v2_from_drive.py`） | 每小時 **:05** | 從 Google Drive 取片 → 上傳 YouTube → 嵌入對應文章 → 更新 `data/qtvideos_v2.json` → push | 啟用中（2026-12-22 由 Mac mini 交接；Mac 的 `com.cmtc.qtupload.v2` 已停用） |
 | 4 | YouTube 滴傳 | Mac launchd `com.cmtc.qtupload`（plist 樣板在 `tasks/mac-handover/`） | 每小時 **:05** | 上傳 1 支 → 更新 `yt_uploaded.csv`、`data/qtvideos.json`、`tasks/progress/` → push | **已結案**：影片全部傳完（2026-12-02），本人已於 2026-12-03 在 Mac `bootout`＋`disable` 永久停用；不要再開 |
 | 5 | 網站部署 | Cloudflare Pages（GitHub 整合） | 每次 push 到 `main` | 建置 → 1～3 分鐘上線 | 啟用中 |
 | 6 | 建置檢查 | GitHub Actions `.github/workflows/deploy.yml` | push 到 `main` 且動到網站核心檔 | Hugo 建置＋單檔 20 MiB 警戒 | 啟用中 |
@@ -412,14 +414,14 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 
 1. 【已完成 2026-12-02】清除 GitHub 歷史裡的金鑰（§11 #7）：`df855bcfe5`，工單 #5089076 已請 Support 清快取。2026-05-17 之後的 commit SHA 已全部改變。
 2. 【已完成 2026-12-03】Mac launchd 已停用（`bootout`＋`disable`）、Mac repo 已同步新歷史（HEAD `fa5e1645`）。剩：`video-output/`（81 GB）與 `history-backup-*.bundle` 是否刪除（由本人決定）；`tasks/mac-handover/`、`tasks/progress/` 轉歷史。
-3. 【已完成 2026-12-13】每日當日QT 排程已從 Hermes 移轉至 Windows 工作排程（`CMTC-DailyQT-Update` 00:05、`CMTC-DailyQT-Check` 07:30），直跑專案 `.venv\Scripts\pythonw.exe`，失敗才自動呼叫 `omp --model magpie/group/free-all` 補救。
+3. 【已完成 2026-12-22】每日當日QT 排程已再從 Windows 工作排程移轉至 RackNerd VPS（`qt-daily-qt-update.timer` 00:02、`qt-daily-qt-check.timer` 07:30）；Windows 的兩個工作排程已停用。
 4. 待本人決定的小項：
-   - 選單「生活故事」點進去是空頁（`content/testimonies/life-stories/_index.md` 是空檔，沒有文章列表）
+   - 【已處理 2026-12-28】「雲彩見證」「生活故事」列表頁已補上（生活故事由 `layouts/testimonies/life-stories/list.html` 自動列出）
    - `www.cmtc.tw` 要不要加轉向規則自動轉到 `cmtc.tw`
    - `content/deep-calls-deep/` 的草稿與重複頁（`_index - 複製.md`、`追求生命的長進 .md`、`超前部署.md`、`生活故事 .md`）
    - `content/daily-qt/announcement.md`（停更公告）已從選單移除，頁面是否刪除
-   - `/api/daily-reference` 對上游沒有逾時也沒有快取
-   - 頁尾的 Google 自訂搜尋框是否移除（站內已有 `/search/`）
+   - 【已處理 2026-12-28】`/api/daily-reference` 已加上游逾時與成功回應的短快取
+   - 【已處理 2026-12-28】頁尾 Google 自訂搜尋已改為站內搜尋 `/search/` 連結
    - 搜尋是否改用 Pagefind（目前 4 分片 ≤ 10.42 MiB 且已改成輸入才下載，短期無壓力）
 5. 【已結案】`video-pipeline/_new_settings.json`、`_claude2_settings.json`：本機副本 2026-11-27 刪除（本人同意）、GitHub 歷史 2026-12-02 清除。
 
@@ -433,5 +435,5 @@ curl.exe -s "https://cmtc.tw/today-qt/?cb=$(Get-Random)" | Select-String -Patter
 4. 跑 `.\hugo.exe --minify --buildFuture`，確認 0 錯誤、約 3,700 頁。
 5. 從舊機複製本機筆記：`進度.md`、`經驗.md`、`CLAUDE.local.md`（都 gitignored）。
 6. （還在上傳期間才需要）建 `.venv`（§2.3）；用隨身碟／AirDrop 複製 `video-pipeline/client_secret.json`、`yt_token.json`，**絕不經過對話或雲端**。
-7. 重設每日 QT 排程：把 `tasks/daily-qt/daily_qt_local.py`、`check_daily_qt.py` 放到 Hermes 的 scripts 目錄，建兩個 cron（00:05、07:30，`no_agent`，失敗才通知）。
+7. 每日 QT 排程目前在 RackNerd VPS（見 §5、§11），Windows 與 Mac 都不要再啟用舊排程。
 8. 讀完本檔與本機筆記，回報你理解的現況，等使用者確認後再動手。

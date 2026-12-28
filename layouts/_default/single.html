@@ -1,0 +1,102 @@
+{{/* layouts/_default/single.html
+     文章內頁：沿用主題版面，並在 QT 文章、受洗見證、生活故事、深淵響應文章底部加上
+     「上一篇／回列表／下一篇」導覽。
+     QT 文章的 front matter date 多為搬家匯入日 2025-04-12，所以 QT 依檔名日期排序；
+     見證與深淵響應依標題排序，順序與各列表頁一致。 */}}
+{{ define "main" }}
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">{{ .Title }}</h1>
+			{{- with .Params.lead }}
+			<p class="post__lead">{{ . }}</p>
+			{{- end }}
+			{{ with partial "post_meta.html" . -}}
+			<div class="post__meta meta">{{ . }}</div>
+			{{- end }}
+		</header>
+		{{ partial "post_thumbnail.html" (dict "class" "post" "page" .) }}
+		{{- partial "post_toc.html" . -}}
+		<div class="content post__content clearfix">
+			{{ .Content }}
+		</div>
+		{{- if .Params.tags }}
+		<footer class="post__footer">
+			{{ partial "post_tags.html" . }}
+		</footer>
+		{{- end }}
+	</article>
+
+	{{- $url := .RelPermalink }}
+	{{- $kind := "" }}
+	{{- $prefix := "" }}
+	{{- $listURL := "" }}
+	{{- $listLabel := "" }}
+	{{- if hasPrefix $url "/daily-qt/otqt/" }}
+		{{- $kind = "qt" }}{{ $prefix = "/daily-qt/otqt/" }}{{ $listURL = "/daily-qt/otqt/" }}{{ $listLabel = "回舊約QT列表" }}
+	{{- else if hasPrefix $url "/daily-qt/ntqt/" }}
+		{{- $kind = "qt" }}{{ $prefix = "/daily-qt/ntqt/" }}{{ $listURL = "/daily-qt/ntqt/" }}{{ $listLabel = "回新約QT列表" }}
+	{{- else if hasPrefix $url "/testimonies/baptism/" }}
+		{{- $kind = "title" }}{{ $prefix = "/testimonies/baptism/" }}{{ $listURL = "/testimonies/baptism/" }}{{ $listLabel = "回受洗見證列表" }}
+	{{- else if hasPrefix $url "/testimonies/life-stories/" }}
+		{{- $kind = "title" }}{{ $prefix = "/testimonies/life-stories/" }}{{ $listURL = "/testimonies/life-stories/" }}{{ $listLabel = "回生活故事列表" }}
+	{{- else if hasPrefix $url "/deep-calls-deep/" }}
+		{{- $kind = "title" }}{{ $prefix = "/deep-calls-deep/" }}{{ $listURL = "/deep-calls-deep/" }}{{ $listLabel = "回深淵響應列表" }}
+	{{- end }}
+
+	{{- if $kind }}
+		{{- $items := slice }}
+		{{- range .Site.RegularPages }}
+			{{- if hasPrefix .RelPermalink $prefix }}
+				{{- $key := .Title }}
+				{{- if eq $kind "qt" }}
+					{{- $key = .File.BaseFileName }}
+				{{- end }}
+				{{- $items = $items | append (dict "key" $key "page" .) }}
+			{{- end }}
+		{{- end }}
+		{{- $items = sort $items "key" "asc" }}
+		{{- $idx := -1 }}
+		{{- range $i, $it := $items }}
+			{{- if eq $it.page.RelPermalink $url }}{{ $idx = $i }}{{ end }}
+		{{- end }}
+		{{- $prev := false }}
+		{{- $next := false }}
+		{{- if ge $idx 0 }}
+			{{- if gt $idx 0 }}{{ $prev = (index $items (sub $idx 1)).page }}{{ end }}
+			{{- if lt $idx (sub (len $items) 1) }}{{ $next = (index $items (add $idx 1)).page }}{{ end }}
+		{{- end }}
+		{{- $prevLabel := "上一篇" }}
+		{{- $nextLabel := "下一篇" }}
+		{{- if eq $kind "title" }}
+			{{- $prevLabel = "上一則" }}
+			{{- $nextLabel = "下一則" }}
+		{{- end }}
+	<nav class="pager flex post-nav" aria-label="文章導覽">
+		<div class="pager__item pager__item--prev">
+			{{- with $prev }}
+			<a class="pager__link" href="{{ .RelPermalink }}" rel="prev">
+				<span class="pager__subtitle">«&thinsp;{{ $prevLabel }}</span>
+				<p class="pager__title">{{ .Title }}</p>
+			</a>
+			{{- end }}
+		</div>
+		<div class="pager__item post-nav__list">
+			<a class="pager__link" href="{{ $listURL | relURL }}">
+				<span class="pager__subtitle">{{ $listLabel }}</span>
+			</a>
+		</div>
+		<div class="pager__item pager__item--next">
+			{{- with $next }}
+			<a class="pager__link" href="{{ .RelPermalink }}" rel="next">
+				<span class="pager__subtitle">{{ $nextLabel }}&thinsp;»</span>
+				<p class="pager__title">{{ .Title }}</p>
+			</a>
+			{{- end }}
+		</div>
+	</nav>
+	{{- end }}
+</main>
+{{ partial "authorbox.html" . }}
+{{ partial "comments.html" . }}
+{{ end }}

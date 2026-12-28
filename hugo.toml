@@ -71,6 +71,8 @@ disableKinds = ["taxonomy", "term"]
   opengraph = true
   schema = true
   twitter_cards = true
+  # 分享預覽的預設圖片（頁面沒有自己的圖片時使用）
+  images = ["/images/qt.jpg"]
   # 僅全站共用 CSS；qt-library / qt-index / qt-article 改於 baseof.html 按頁條件載入
   customCSS = ["css/custom.css"]
 

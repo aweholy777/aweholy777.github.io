@@ -1,0 +1,12 @@
+{{- /* 文章圖片沒寫說明文字時，自動補上有意義的 alt：共用橫幅用固定說明，其餘用文章標題 */ -}}
+{{- $alt := strings.TrimSpace (.Text | plainify) -}}
+{{- if not $alt -}}
+  {{- if strings.Contains .Destination "/images/qt.jpg" -}}
+    {{- $alt = "每日QT" -}}
+  {{- else if strings.Contains .Destination "/images/homepage.jpg" -}}
+    {{- $alt = "城市宣培中心" -}}
+  {{- else -}}
+    {{- $alt = .Page.Title -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

@@ -1,13 +1,29 @@
 {{- $pages := .pages -}}
 {{- $items := slice -}}
 {{- range $pages -}}
+  {{- /* 分類名稱一律用繁體中文，搜尋結果不再露出 testimonies、deep-calls-deep 等英文資料夾名 */ -}}
   {{- $section := .Section -}}
-  {{- if hasPrefix .RelPermalink "/daily-qt/otqt/" -}}
+  {{- $url := .RelPermalink -}}
+  {{- if hasPrefix $url "/daily-qt/otqt/" -}}
     {{- $section = "舊約QT" -}}
-  {{- else if hasPrefix .RelPermalink "/daily-qt/ntqt/" -}}
+  {{- else if hasPrefix $url "/daily-qt/ntqt/" -}}
     {{- $section = "新約QT" -}}
+  {{- else if hasPrefix $url "/today-qt/" -}}
+    {{- $section = "當日QT" -}}
   {{- else if eq .Section "daily-qt" -}}
     {{- $section = "每日QT" -}}
+  {{- else if eq .Section "testimonies" -}}
+    {{- $section = "雲彩見證" -}}
+  {{- else if eq .Section "deep-calls-deep" -}}
+    {{- $section = "深淵響應" -}}
+  {{- else if hasPrefix $url "/one-on-one/" -}}
+    {{- $section = "一對一門訓" -}}
+  {{- else if hasPrefix $url "/qt-video-v2/" -}}
+    {{- $section = "新版QT影音庫" -}}
+  {{- else if hasPrefix $url "/qt-video/" -}}
+    {{- $section = "舊版QT影音庫" -}}
+  {{- else if or (eq .Kind "home") (eq .Section "search") (not $section) -}}
+    {{- $section = "網站頁面" -}}
   {{- end -}}
   {{- $plain := .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
   {{- $date := .Date.Format "2006-01-02" -}}

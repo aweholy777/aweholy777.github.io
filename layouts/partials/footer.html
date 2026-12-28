@@ -1,14 +1,14 @@
 <footer class="footer py-8 border-t" role="contentinfo" aria-label="Footer">
   <div class="container footer__container flex flex-col md:flex-row justify-between items-center gap-4">
 
-    <div class="footer-google-search w-full md:flex-grow md:max-w-lg">
-      {{/* 呼叫 Google Search partial */}}
-      {{ partial "google-search.html" . }}
+    <div class="footer-site-search-wrap w-full md:flex-grow md:max-w-lg">
+      {{/* 站內搜尋連結（原 Google 自訂搜尋框已移除，站內已有 /search/） */}}
+      <a class="footer-site-search" href="{{ "/search/" | relURL }}">站內搜尋</a>
     </div>
 
     <div class="footer__copyright text-sm text-gray-600 text-center md:text-right md:flex-shrink-0">
       {{/* 使用 flex-shrink-0 避免版權文字被壓縮 */}}
-      &copy; {{ now.Year }} &bull; Built with {{ .Site.Title }}
+      &copy; {{ now.Year }} {{ .Site.Title }}
     </div>
 
   </div>

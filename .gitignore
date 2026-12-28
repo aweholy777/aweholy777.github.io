@@ -53,3 +53,6 @@ tasks/daily-qt/last-run.json
 經驗.md
 
 .wrangler/
+
+# 本機封存的舊備份檔（.bak），不進版控
+/歷史備份/

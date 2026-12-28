@@ -555,3 +555,51 @@ th {
     color: #c53030;
     font-weight: 700;
 }
+
+/* ── 頁尾站內搜尋連結（取代 Google 自訂搜尋框） ── */
+.footer-site-search {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border: 1px solid #c8c8c8;
+    border-radius: 999px;
+    color: #444444;
+    background: #ffffff;
+    font-size: 0.9rem;
+}
+.footer-site-search:hover {
+    color: #c53030;
+    border-color: #c53030;
+}
+
+/* ── 文章底部「上一篇／回列表／下一篇」導覽 ── */
+.post-nav {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+.post-nav .pager__item {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.post-nav .post-nav__list {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.post-nav .post-nav__list .pager__link {
+    white-space: nowrap;
+}
+.post-nav .pager__title {
+    overflow-wrap: anywhere;
+}
+@media screen and (max-width: 640px) {
+    .post-nav {
+        flex-direction: column;
+    }
+    .post-nav .post-nav__list {
+        order: -1;
+    }
+}
