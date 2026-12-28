@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 327,
+   "video_count": 328,
    "passage_count": 848,
    "books": [
     {
@@ -2237,6 +2237,12 @@
        "passage": "約翰福音 9：35~41",
        "date": "2025-02-03",
        "yt": "KJXx0e34foc"
+      },
+      {
+       "slug": "2025-02-04",
+       "passage": "約翰福音 10：1~10",
+       "date": "2025-02-04",
+       "yt": "3KoOLH_zsAU"
       }
      ]
     },
