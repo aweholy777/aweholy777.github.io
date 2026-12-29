@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 343,
+   "video_count": 344,
    "passage_count": 848,
    "books": [
     {
@@ -2333,6 +2333,12 @@
        "passage": "約翰福音 12：23~33",
        "date": "2022-04-11",
        "yt": "bbFKojI1Pw4"
+      },
+      {
+       "slug": "2018-03-27",
+       "passage": "約翰福音 12：24~33",
+       "date": "2018-03-27",
+       "yt": "ayeSwjWJO1Y"
       }
      ]
     },
