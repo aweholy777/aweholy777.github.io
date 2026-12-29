@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 353,
+   "video_count": 354,
    "passage_count": 848,
    "books": [
     {
@@ -2393,6 +2393,12 @@
        "passage": "約翰福音 14：25~31",
        "date": "2025-02-22",
        "yt": "-Ze0lQ-yc2E"
+      },
+      {
+       "slug": "2025-02-23",
+       "passage": "約翰福音 15：1~8",
+       "date": "2025-02-23",
+       "yt": "rpt8L9UpR0Y"
       }
      ]
     },
