@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 340,
+   "video_count": 341,
    "passage_count": 848,
    "books": [
     {
@@ -2315,6 +2315,12 @@
        "passage": "約翰福音 12：1~11",
        "date": "2025-02-12",
        "yt": "ftvepQv4ZxA"
+      },
+      {
+       "slug": "2025-02-13",
+       "passage": "約翰福音 12：12~19",
+       "date": "2025-02-13",
+       "yt": "qLVF1FT3FcA"
       }
      ]
     },
