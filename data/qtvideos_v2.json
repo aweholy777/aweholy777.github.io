@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 338,
+   "video_count": 339,
    "passage_count": 848,
    "books": [
     {
@@ -2303,6 +2303,12 @@
        "passage": "約翰福音 11：38 ~ 44",
        "date": "2020-02-14",
        "yt": "wNMN7JqQ3G8"
+      },
+      {
+       "slug": "2025-02-11",
+       "passage": "約翰福音 11：45~57",
+       "date": "2025-02-11",
+       "yt": "_sAxANb5eJ0"
       }
      ]
     },
