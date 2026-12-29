@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 359,
+   "video_count": 360,
    "passage_count": 848,
    "books": [
     {
@@ -2429,6 +2429,12 @@
        "passage": "約翰福音 16：25~33",
        "date": "2020-03-03",
        "yt": "lf3ObCt-85U"
+      },
+      {
+       "slug": "2020-03-04",
+       "passage": "約翰福音 17：1~5",
+       "date": "2020-03-04",
+       "yt": "BiWxQ0A8teU"
       }
      ]
     },
