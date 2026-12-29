@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 355,
+   "video_count": 356,
    "passage_count": 848,
    "books": [
     {
@@ -2405,6 +2405,12 @@
        "passage": "約翰福音 15：9~17",
        "date": "2025-02-24",
        "yt": "PMqAweLt0JA"
+      },
+      {
+       "slug": "2025-02-25",
+       "passage": "約翰福音 15：18~27",
+       "date": "2025-02-25",
+       "yt": "6nST08M6sTM"
       }
      ]
     },
