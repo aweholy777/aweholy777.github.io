@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 357,
+   "video_count": 358,
    "passage_count": 848,
    "books": [
     {
@@ -2417,6 +2417,12 @@
        "passage": "約翰福音 16：1~15",
        "date": "2025-02-26",
        "yt": "i9-FEn9DOxI"
+      },
+      {
+       "slug": "2020-03-02",
+       "passage": "約翰福音 16：16~24",
+       "date": "2020-03-02",
+       "yt": "UfHm7-ktH1c"
       }
      ]
     },
