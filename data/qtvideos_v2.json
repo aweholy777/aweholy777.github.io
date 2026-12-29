@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 342,
+   "video_count": 343,
    "passage_count": 848,
    "books": [
     {
@@ -2327,6 +2327,12 @@
        "passage": "約翰福音 12：20~36",
        "date": "2025-02-14",
        "yt": "8sHc_g3oOTQ"
+      },
+      {
+       "slug": "2022-04-11",
+       "passage": "約翰福音 12：23~33",
+       "date": "2022-04-11",
+       "yt": "bbFKojI1Pw4"
       }
      ]
     },
