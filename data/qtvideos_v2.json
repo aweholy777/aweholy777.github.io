@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 345,
+   "video_count": 346,
    "passage_count": 848,
    "books": [
     {
@@ -2345,6 +2345,12 @@
        "passage": "約翰福音 12：37~50",
        "date": "2025-02-15",
        "yt": "VRIkSYYrEgc"
+      },
+      {
+       "slug": "2025-02-16",
+       "passage": "約翰福音 13：1~11",
+       "date": "2025-02-16",
+       "yt": "mdZAbVVzbOQ"
       }
      ]
     },
