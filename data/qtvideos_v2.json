@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 347,
+   "video_count": 348,
    "passage_count": 848,
    "books": [
     {
@@ -2357,6 +2357,12 @@
        "passage": "約翰福音 13：3~15",
        "date": "2018-03-28",
        "yt": "uGOYsvvZyHM"
+      },
+      {
+       "slug": "2025-02-17",
+       "passage": "約翰福音 13：12~20",
+       "date": "2025-02-17",
+       "yt": "i2xLUzniog4"
       }
      ]
     },
