@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 362,
+   "video_count": 363,
    "passage_count": 848,
    "books": [
     {
@@ -2447,6 +2447,12 @@
        "passage": "約翰福音 17：6~19",
        "date": "2020-03-05",
        "yt": "BcotU2_v-P0"
+      },
+      {
+       "slug": "2025-03-02",
+       "passage": "約翰福音 17：9~19",
+       "date": "2025-03-02",
+       "yt": "uQHfLBi0-0k"
       }
      ]
     },
