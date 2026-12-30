@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 360,
+   "video_count": 361,
    "passage_count": 848,
    "books": [
     {
@@ -2435,6 +2435,12 @@
        "passage": "約翰福音 17：1~5",
        "date": "2020-03-04",
        "yt": "BiWxQ0A8teU"
+      },
+      {
+       "slug": "2025-03-01",
+       "passage": "約翰福音 17：1~8",
+       "date": "2025-03-01",
+       "yt": "18tmEE85ZeM"
       }
      ]
     },
