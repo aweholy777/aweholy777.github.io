@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 368,
+   "video_count": 369,
    "passage_count": 848,
    "books": [
     {
@@ -2483,6 +2483,12 @@
        "passage": "約翰福音 19：1~13",
        "date": "2022-04-13",
        "yt": "uUF3xeyfNI8"
+      },
+      {
+       "slug": "2020-03-10",
+       "passage": "約翰福音 19：1~16",
+       "date": "2020-03-10",
+       "yt": "45sEjOnMQ2U"
       }
      ]
     },
