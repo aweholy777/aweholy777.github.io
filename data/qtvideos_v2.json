@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 364,
+   "video_count": 365,
    "passage_count": 848,
    "books": [
     {
@@ -2459,6 +2459,12 @@
        "passage": "約翰福音 17：20~26",
        "date": "2020-03-06",
        "yt": "IjALY3AS3dE"
+      },
+      {
+       "slug": "2020-03-07",
+       "passage": "約翰福音 18：1~14",
+       "date": "2020-03-07",
+       "yt": "60bBtB9tvFo"
       }
      ]
     },
