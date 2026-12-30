@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 376,
+   "video_count": 377,
    "passage_count": 848,
    "books": [
     {
@@ -2531,6 +2531,12 @@
        "passage": "約翰福音 20：1~10",
        "date": "2020-03-14",
        "yt": "19uhIKThlKE"
+      },
+      {
+       "slug": "2022-04-17",
+       "passage": "約翰福音 20：11~23",
+       "date": "2022-04-17",
+       "yt": "UpKbvyV0yVE"
       }
      ]
     },
