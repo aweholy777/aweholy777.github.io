@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 380,
+   "video_count": 381,
    "passage_count": 848,
    "books": [
     {
@@ -2555,6 +2555,12 @@
        "passage": "約翰福音 21：1~14",
        "date": "2025-03-14",
        "yt": "jwb-ughNVyc"
+      },
+      {
+       "slug": "2025-03-15",
+       "passage": "約翰福音 21：15~25",
+       "date": "2025-03-15",
+       "yt": "3h7EqUnhmMA"
       }
      ]
     },
