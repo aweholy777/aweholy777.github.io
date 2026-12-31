@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 390,
+   "video_count": 391,
    "passage_count": 848,
    "books": [
     {
@@ -2622,6 +2622,12 @@
        "passage": "使徒行傳 4：1~12",
        "date": "2018-06-09",
        "yt": "24UWbqX6HfI"
+      },
+      {
+       "slug": "2018-06-10",
+       "passage": "使徒行傳 4：13~22",
+       "date": "2018-06-10",
+       "yt": "z1dOaRkIOws"
       }
      ]
     },
