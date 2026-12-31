@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 383,
+   "video_count": 384,
    "passage_count": 848,
    "books": [
     {
@@ -2580,6 +2580,12 @@
        "passage": "使徒行傳 1：12~26",
        "date": "2018-06-02",
        "yt": "EODehpCTL5k"
+      },
+      {
+       "slug": "2018-06-03",
+       "passage": "使徒行傳 2：1~13",
+       "date": "2018-06-03",
+       "yt": "fidBVVYWt4g"
       }
      ]
     },
