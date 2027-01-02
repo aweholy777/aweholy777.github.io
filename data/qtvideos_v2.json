@@ -247,7 +247,7 @@
    "id": "ntqt",
    "name": "新約",
    "book_count": 27,
-   "video_count": 447,
+   "video_count": 448,
    "passage_count": 848,
    "books": [
     {
@@ -2964,6 +2964,12 @@
        "passage": "使徒行傳 21：27~40",
        "date": "2018-07-31",
        "yt": "uZ6dpxHgbMI"
+      },
+      {
+       "slug": "2018-08-01",
+       "passage": "使徒行傳 22：1~11",
+       "date": "2018-08-01",
+       "yt": "CtE1W67rEyU"
       }
      ]
     },
